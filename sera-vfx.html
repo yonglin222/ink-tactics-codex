@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>#01 세라 — 전용 도트 스킬 이펙트 시각화 &amp; 프롬프트</title>
-  <link rel="stylesheet" href="sera-vfx.css?v=20261203b" />
+  <link rel="stylesheet" href="sera-vfx.css?v=20261203c" />
 </head>
 <body>
   <header class="top-header">
@@ -33,7 +33,7 @@
       <div class="panel-head">
         <div>
           <h2>✨ 실시간 도트 스킬 이펙트 시각화 무대</h2>
-          <p class="panel-sub">정수 픽셀 격자(Anti-Aliasing OFF · Bayer 디더링 소멸 · 10색 성광 팔레트)로 구현된 세라 전용 도트 VFX</p>
+          <p class="panel-sub">레퍼런스급 HD 정수 픽셀 + 가산 성광 발광 + 10색 팔레트로 4종 스킬 전면 리마스터 (궁극기 초기화 후 재제작)</p>
         </div>
         <div class="mode-pills">
           <button id="mode-battle" class="pill active" type="button">⚔ 전장 합성 보기</button>
@@ -101,8 +101,8 @@
           <div class="side-label ally-label">ALLY FORMATION (세라 · 광휘 탱커)</div>
         </div>
 
-        <!-- 저해상도 정수 픽셀 VFX 캔버스 (240x320 내부 해상도 → 픽셀 칼각 확대) -->
-        <canvas id="vfx-canvas" width="240" height="320"></canvas>
+        <!-- HD 정수 픽셀 VFX 캔버스 (300x400 내부 해상도 → 픽셀 칼각 확대) -->
+        <canvas id="vfx-canvas" width="300" height="400"></canvas>
         <div id="grid-overlay" class="grid-overlay hidden"></div>
         <div id="stage-banner" class="stage-banner hidden"></div>
         <div id="float-layer" class="float-layer"></div>
@@ -185,6 +185,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="sera-vfx.js?v=20261203b"></script>
+  <script src="sera-vfx.js?v=20261203c"></script>
 </body>
 </html>
