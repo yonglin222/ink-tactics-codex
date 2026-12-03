@@ -188,8 +188,37 @@ body {
 .ver-badge.v8 { background: linear-gradient(90deg, #72b6ff, #ffe8a3); color: #061024; }
 .ver-badge.v9 { background: linear-gradient(90deg, #a6f2ff, #c9a6ff); color: #0b1124; }
 .ver-badge.v10 { background: linear-gradient(90deg, #fffdf5, #84c9ff); color: #091326; }
+.ver-badge.v10a { background: linear-gradient(90deg, #fff0b8, #72c4ff); color: #091326; }
+.ver-badge.v10b { background: linear-gradient(90deg, #98f5ff, #ffe066); color: #071124; }
+.ver-badge.v10c { background: linear-gradient(90deg, #ffd479, #b5a6ff); color: #0c0f24; }
+.ver-badge.v10d { background: linear-gradient(90deg, #fffdf5, #ffd166); color: #171005; }
 .ver-btn b { font-size: 13px; color: #fffdf5; margin-top: 2px; }
 .ver-btn small { font-size: 11px; color: var(--dim); }
+
+/* v10 파생 4종 전용 하이라이트 바 */
+.v10-batch-wrap {
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(232, 196, 104, 0.1), rgba(93, 169, 255, 0.12));
+  border: 1.5px solid rgba(232, 196, 104, 0.45);
+  box-shadow: 0 0 22px rgba(93, 169, 255, 0.12);
+}
+.v10-batch-head {
+  font-size: 12px;
+  color: #e6f0ff;
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+.v10-batch-head b { color: #ffe699; }
+.v10-batch-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (min-width: 720px) {
+  .v10-batch-bar { grid-template-columns: repeat(4, 1fr); }
+}
 
 /* 4종 스킬 선택 바 */
 .skill-bar {

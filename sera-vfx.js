@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.SERA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v10a", "v10b", "v10c", "v10d"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,7 +20,7 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v7", // 최신 백지 신작 4종(v7~v10) 중 v7부터 시작!
+    version: "v10a", // v10 기준 F4~F12 리빌드 4종 중 v10-A부터 시작!
     skill: "ult",
     mode: "battle",
     speed: 1,
@@ -227,10 +227,14 @@
       // 궁극기 버전별 피드백
       if (skillId === "ult") {
         const NEW4_FEEDBACK = {
-          v7:  { t1: 0.30, p1: "오르간 공명 · 무적!", t2: 0.48, pe: "음표 인장 · 도발!", pa: "성가대 결계 -20%" },
-          v8:  { t1: 0.31, p1: "개기월식 · 무적!",    t2: 0.44, pe: "월식 낙인 · 도발!", pa: "달빛 수호 -20%" },
-          v9:  { t1: 0.31, p1: "유리 대파쇄 · 무적!", t2: 0.50, pe: "수정 감옥 · 도발!", pa: "크리스탈 벽 -20%" },
-          v10: { t1: 0.31, p1: "북극성 강림 · 무적!", t2: 0.50, pe: "성좌 낙인 · 도발!", pa: "은하수 다리 -20%" },
+          v7:   { t1: 0.30, p1: "오르간 공명 · 무적!", t2: 0.48, pe: "음표 인장 · 도발!", pa: "성가대 결계 -20%" },
+          v8:   { t1: 0.31, p1: "개기월식 · 무적!",    t2: 0.44, pe: "월식 낙인 · 도발!", pa: "달빛 수호 -20%" },
+          v9:   { t1: 0.31, p1: "유리 대파쇄 · 무적!", t2: 0.50, pe: "수정 감옥 · 도발!", pa: "크리스탈 벽 -20%" },
+          v10:  { t1: 0.31, p1: "북극성 강림 · 무적!", t2: 0.50, pe: "성좌 낙인 · 도발!", pa: "은하수 다리 -20%" },
+          v10a: { t1: 0.44, p1: "성좌 각성 · 무적!",   t2: 0.54, pe: "별창 낙인 · 도발!", pa: "팔각 성좌진 -20%" },
+          v10b: { t1: 0.44, p1: "17성 포격 · 무적!",   t2: 0.52, pe: "궤도 타겟 · 도발!", pa: "육각 이지스 -20%" },
+          v10c: { t1: 0.42, p1: "천구 돔 · 무적!",     t2: 0.52, pe: "성좌 사슬 · 도발!", pa: "고딕 성채 -20%" },
+          v10d: { t1: 0.39, p1: "초신성 폭발 · 무적!", t2: 0.52, pe: "깃털 낙인 · 도발!", pa: "쌍익 문장 -20%" },
         };
         if (NEW4_FEEDBACK[v.id]) {
           const fb = NEW4_FEEDBACK[v.id];
@@ -622,7 +626,7 @@
     state.loop = false;
     $("btn-loop").textContent = "🔁 반복: OFF";
     $("btn-loop").classList.remove("active");
-    const batch = ["v7", "v8", "v9", "v10"].filter((k) => VERSIONS[k]);
+    const batch = ["v10a", "v10b", "v10c", "v10d"].filter((k) => VERSIONS[k]);
     if (!batch.length) return;
     state.playQueue = batch.slice(1).map((ver) => ({ ver, skill: "ult" }));
     playSkill("ult", batch[0]);
@@ -677,7 +681,7 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
   $("btn-copy-neg").addEventListener("click", () => copyText(curVer().NEGATIVE_PROMPT, "공통 네거티브 프롬프트"));
 
-  // 초기 시작: 최신 백지 신작 4종(v7~v10) 중 v7(천상의 파이프 오르간) 바로 시연!
+  // 초기 시작: v10 기준 F4~F12 리빌드 4종 중 v10-A(성좌 거대 각성) 바로 시연!
   syncVersionUI();
-  playSkill("ult", "v7");
+  playSkill("ult", "v10a");
 })();
