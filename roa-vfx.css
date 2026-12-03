@@ -54,6 +54,15 @@ body.roa-theme {
 .ver-badge.rv2 { background: linear-gradient(90deg, #e84545, #ffe382); color: #16090e; }
 .ver-badge.rv3 { background: linear-gradient(90deg, #8bf5e6, #3fa2f6); color: #06141e; }
 .ver-badge.rv4 { background: linear-gradient(90deg, #ffd04d, #d92b4b); color: #160b14; }
+.ver-badge.rv5 { background: linear-gradient(90deg, #f5c04c, #d92b3a); color: #16090b; }
+.ver-badge.rv6 { background: linear-gradient(90deg, #7ef2ea, #f7c548); color: #07141e; }
+.ver-badge.rv7 { background: linear-gradient(90deg, #ffd252, #ff7b2e); color: #170d06; }
+.ver-badge.rv8 { background: linear-gradient(90deg, #fffdf5, #e02f47); color: #140812; }
+
+.roa-new4-wrap {
+  background: linear-gradient(135deg, rgba(217, 43, 58, 0.14), rgba(245, 192, 76, 0.14)) !important;
+  border-color: rgba(245, 192, 76, 0.56) !important;
+}
 
 .roa-card {
   border-color: #f2a93b !important;

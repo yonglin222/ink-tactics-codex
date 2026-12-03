@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.ROA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3", "v4"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,8 +20,8 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v1",
-    skill: "ult",
+    version: "v5",
+    skill: "skill2",
     mode: "battle",
     speed: 1,
     loop: false,
@@ -198,11 +198,16 @@
     const dur = sk.duration / state.speed;
     let step1 = false;
     let step2 = false;
+    const hitTimes =
+      v.id === "v7" ? [0.32, 0.45, 0.58, 0.71] :
+      v.id === "v8" ? [0.34, 0.47, 0.60, 0.73] :
+      (v.id === "v5" || v.id === "v6") ? [0.24, 0.40, 0.56, 0.72] :
+      [0.22, 0.38, 0.54, 0.70];
     const cannonHits = [
-      { id: "ef0", at: 0.22, dmg: "-1,240", done: false },
-      { id: "eb2", at: 0.38, dmg: "-1,390", done: false },
-      { id: "ef1", at: 0.54, dmg: "-1,310", done: false },
-      { id: "eb1", at: 0.70, dmg: "-1,620", crit: true, done: false },
+      { id: "ef0", at: hitTimes[0], dmg: "-1,280", done: false },
+      { id: "eb2", at: hitTimes[1], dmg: "-1,410", done: false },
+      { id: "ef1", at: hitTimes[2], dmg: "-1,360", done: false },
+      { id: "eb1", at: hitTimes[3], dmg: "-1,740", crit: true, done: false },
     ];
     state.playing = true;
 
@@ -492,6 +497,17 @@
     playSkill("basic", state.version);
   });
 
+  $("btn-compare-new4").addEventListener("click", () => {
+    state.loop = false;
+    $("btn-loop").textContent = "🔁 반복: OFF";
+    $("btn-loop").classList.remove("active");
+    const targetSkill = state.skill;
+    const batch = ["v5", "v6", "v7", "v8"].filter((k) => VERSIONS[k]);
+    if (!batch.length) return;
+    state.playQueue = batch.slice(1).map((ver) => ({ ver, skill: targetSkill }));
+    playSkill(targetSkill, batch[0]);
+  });
+
   $("btn-compare-ver").addEventListener("click", () => {
     state.loop = false;
     $("btn-loop").textContent = "🔁 반복: OFF";
@@ -541,5 +557,5 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
 
   syncVersionUI();
-  playSkill("ult", "v1");
+  playSkill("skill2", "v5");
 })();
