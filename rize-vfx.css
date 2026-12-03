@@ -21,6 +21,15 @@ body.rize-theme {
 .ver-badge.zv2 { background: linear-gradient(90deg, #ff75a0, #ffd266); color: #180812; }
 .ver-badge.zv3 { background: linear-gradient(90deg, #ff7b2e, #ff1e42); color: #16070a; }
 .ver-badge.zv4 { background: linear-gradient(90deg, #d6deff, #a874ff, #ff2668); color: #0c0618; }
+.ver-badge.zv5 { background: linear-gradient(90deg, #e61742, #d6d2e8); color: #0e0610; }
+.ver-badge.zv6 { background: linear-gradient(90deg, #ffd260, #e81c44); color: #16070c; }
+.ver-badge.zv7 { background: linear-gradient(90deg, #ff265c, #f5c451); color: #14050c; }
+.ver-badge.zv8 { background: linear-gradient(90deg, #b8c4e0, #8b5cf6, #ff1e56); color: #090614; }
+
+.rize-new4-wrap {
+  background: linear-gradient(135deg, rgba(230, 23, 66, 0.16), rgba(139, 92, 246, 0.14)) !important;
+  border-color: rgba(255, 117, 151, 0.58) !important;
+}
 
 .rize-card {
   border-color: #ff4d7a !important;
