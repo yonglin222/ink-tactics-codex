@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anti #1 · 소라 궁극기 — 천구의 성검 봉인</title>
+<style>
+  body { margin:0; background:#05040c; color:#e9e6f7; font-family:system-ui,"Noto Sans KR",sans-serif; text-align:center; }
+  canvas { max-width:100%; border-radius:12px; cursor:pointer; display:block; margin:10px auto; box-shadow:0 8px 36px rgba(90,110,255,.18); }
+  .s { display:flex; gap:5px; overflow-x:auto; padding:8px; justify-content:safe center; }
+  .s canvas { width:100px; height:133px; margin:0; flex:none; border-radius:6px; box-shadow:none; }
+  button { background:#18163a; color:#fff; border:1px solid #5960c9; border-radius:8px; padding:8px 16px; margin:4px; font-weight:700; cursor:pointer; }
+  button:hover { background:#262359; }
+  p { font-size:12.5px; color:#a4a0c6; margin:8px 12px; }
+</style>
+</head>
+<body>
+<p><b>Anti #1</b> · #11 소라 (궁극기) · 천구의 성검 봉인 — 화면 클릭 또는 재생 버튼</p>
+<canvas id="c" width="720" height="960" style="width:360px"></canvas>
+<div><button id="p">▶ 재생</button><button id="sl">0.4x</button></div>
+<div class="s" id="s"></div>
+<script>
+const W = 360, H = 480;
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eO = t => 1 - Math.pow(1 - cl(t), 3);
+const eO5 = t => 1 - Math.pow(1 - cl(t), 5);
+const eI = t => { t = cl(t); return t * t * t; };
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const RG = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${cl(a)})`;
+
+// 소라 성좌 팔레트: 심야 바이올렛-코발트 + 스타 사파이어 + 샴페인 골드
+const IND = [116, 102, 255];
+const SAP = [108, 206, 255];
+const GO  = [255, 218, 128];
+const WH  = [255, 250, 240];
+
+const HP = [180, 254];
+const HIT = 0.32, STOP = 0.10;
+
+function glow(g, x, y, r, c, a) {
+  if (a < 0.004 || r < 1) return;
+  const q = g.createRadialGradient(x, y, 0, x, y, r);
+  q.addColorStop(0, RG(c, a));
+  q.addColorStop(0.38, RG(c, a * 0.28));
+  q.addColorStop(1, RG(c, 0));
+  g.fillStyle = q;
+  g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+function star4(g, x, y, rx, ry, col, a) {
+  if (a < 0.01 || rx < 1) return;
+  g.save();
+  g.translate(x, y);
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = RG(col, a);
+  g.beginPath();
+  g.moveTo(0, -ry); g.quadraticCurveTo(0, 0, rx, 0);
+  g.quadraticCurveTo(0, 0, 0, ry); g.quadraticCurveTo(0, 0, -rx, 0);
+  g.quadraticCurveTo(0, 0, 0, -ry);
+  g.closePath();
+  g.fill();
+  g.restore();
+}
+
+// 주인공 1개: 천구의 성검 (Celestial Astrolabe Spire Blade)
+// (x, y) = 칼끝, 위쪽으로 뻗음
+function astrolabeBlade(g, x, y, s, a, col, rot, solidBlack = false) {
+  if (a < 0.01) return;
+  g.save();
+  g.translate(x, y);
+  g.scale(s, s);
+  g.lineJoin = 'round';
+
+  const bladePath = () => {
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(7, -26);
+    g.lineTo(5.5, -86);
+    g.lineTo(22, -91);
+    g.lineTo(6, -98);
+    g.lineTo(3.5, -108);
+    g.lineTo(-3.5, -108);
+    g.lineTo(-6, -98);
+    g.lineTo(-22, -91);
+    g.lineTo(-5.5, -86);
+    g.lineTo(-7, -26);
+    g.closePath();
+  };
+
+  if (solidBlack) {
+    g.globalCompositeOperation = 'source-over';
+    bladePath();
+    g.fillStyle = '#000';
+    g.fill();
+    g.strokeStyle = '#000';
+    g.lineWidth = 4;
+    g.beginPath(); g.arc(0, -126, 22, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.ellipse(0, -126, 22, 8, 0.35, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(0, -126, 6, 0, Math.PI * 2); g.fill();
+    g.restore();
+    return;
+  }
+
+  g.globalCompositeOperation = 'lighter';
+  // 외곽 발광
+  bladePath();
+  g.lineWidth = 11;
+  g.strokeStyle = RG(col, 0.28 * a);
+  g.stroke();
+
+  // 본체 채움 + 선명한 순백 테두리
+  bladePath();
+  g.fillStyle = RG(col, 0.85 * a);
+  g.fill();
+  g.lineWidth = 2.4;
+  g.strokeStyle = RG(WH, a);
+  g.stroke();
+
+  // 칼날 중앙 어두운 홈 (하얗게 뭉개지지 않고 금속 입체감 유지!)
+  g.globalCompositeOperation = 'source-over';
+  g.beginPath();
+  g.moveTo(0, -14); g.lineTo(2.4, -32); g.lineTo(2, -82); g.lineTo(-2, -82); g.lineTo(-2.4, -32);
+  g.closePath();
+  g.fillStyle = `rgba(10, 6, 28, ${0.86 * a})`;
+  g.fill();
+
+  // 상단 천구의 짐벌 링 (2축 3D 회전)
+  g.globalCompositeOperation = 'lighter';
+  g.strokeStyle = RG(GO, 0.95 * a);
+  g.lineWidth = 2.6;
+  g.beginPath(); g.arc(0, -126, 22, 0, Math.PI * 2); g.stroke();
+
+  g.strokeStyle = RG(SAP, 0.9 * a);
+  g.lineWidth = 2;
+  g.beginPath(); g.ellipse(0, -126, 22, Math.max(3, Math.abs(Math.cos(rot)) * 18), 0.32, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.ellipse(0, -126, 15, Math.max(3, Math.abs(Math.sin(rot * 1.3)) * 14), -0.45, 0, Math.PI * 2); g.stroke();
+
+  // 천구의 중심 별핵
+  star4(g, 0, -126, 11, 11, WH, a);
+  star4(g, 0, -91, 14, 5, GO, a * 0.9);
+  g.restore();
+}
+
+// 지면 12성좌 마법진 (타원 원근)
+function zodiacSeal(g, u, R, a) {
+  if (a < 0.01 || R < 2) return;
+  g.save();
+  g.translate(HP[0], HP[1] + 36);
+  g.scale(1, 0.36);
+  g.globalCompositeOperation = 'lighter';
+
+  const rings = [
+    [R, 3.0, 1.0, u * 1.1, [28, 10], GO],
+    [R * 0.84, 1.6, 0.85, -u * 1.7, [5, 7], SAP],
+    [R * 0.62, 2.2, 0.9, u * 2.2, [38, 12], IND],
+    [R * 0.34, 1.5, 0.75, -u * 2.8, [3, 6], GO],
+  ];
+  for (const [r, w, al, rot, dash, col] of rings) {
+    g.strokeStyle = RG(col, al * a);
+    g.lineWidth = w;
+    g.setLineDash(dash);
+    g.lineDashOffset = rot * 60;
+    g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+  }
+  g.setLineDash([]);
+
+  // 12성좌 황도 눈금
+  for (let i = 0; i < 12; i++) {
+    const an = (i / 12) * Math.PI * 2 + u * 0.55;
+    g.strokeStyle = RG(i % 3 === 0 ? WH : GO, 0.9 * a);
+    g.lineWidth = i % 3 === 0 ? 2.4 : 1.5;
+    g.beginPath();
+    g.moveTo(Math.cos(an) * R * 0.84, Math.sin(an) * R * 0.84);
+    g.lineTo(Math.cos(an) * R, Math.sin(an) * R);
+    g.stroke();
+  }
+
+  // 육망성 성좌 기하학
+  g.strokeStyle = RG(SAP, 0.78 * a);
+  g.lineWidth = 1.8;
+  for (const k of [0, 1]) {
+    g.beginPath();
+    for (let i = 0; i <= 3; i++) {
+      const an = (i / 3) * Math.PI * 2 + k * Math.PI + u * 0.75;
+      const px = Math.cos(an) * R * 0.62, py = Math.sin(an) * R * 0.62;
+      i ? g.lineTo(px, py) : g.moveTo(px, py);
+    }
+    g.closePath();
+    g.stroke();
+  }
+  g.restore();
+}
+
+// 3D 앞/뒤 깊이 분리 천구의 궤도 링 (대상을 입체로 감싸 잠금!)
+function orbitalCage(g, u, pass) {
+  const snap = eO5(pr(u, 0.0, 0.24));
+  const fade = cl(1 - pr(u, 0.58, 1.05));
+  if (snap <= 0.01 || fade <= 0.01) return;
+
+  const rings = [
+    { tilt: -0.34, rx: 86, ry: 28, dy: -6, col: GO, spd: 2.6, w: 3.0 },
+    { tilt:  0.38, rx: 78, ry: 25, dy:  6, col: SAP, spd: -3.1, w: 2.5 },
+    { tilt:  0.02, rx: 94, ry: 30, dy: 18, col: IND, spd: 2.1, w: 2.2 },
+  ];
+
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  rings.forEach((rg, idx) => {
+    const rScale = lerp(1.55, 1.0, snap);
+    const rx = rg.rx * rScale, ry = rg.ry * rScale;
+    g.save();
+    g.translate(HP[0], HP[1] + rg.dy);
+    g.rotate(rg.tilt);
+
+    const a0 = pass === 'back' ? Math.PI : 0;
+    const a1 = pass === 'back' ? Math.PI * 2 : Math.PI;
+    const depthAlpha = (pass === 'back' ? 0.45 : 0.96) * fade;
+
+    g.strokeStyle = RG(rg.col, depthAlpha * 0.35);
+    g.lineWidth = rg.w * 3.2;
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, a0, a1); g.stroke();
+
+    g.strokeStyle = RG(pass === 'front' ? WH : rg.col, depthAlpha);
+    g.lineWidth = rg.w;
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, a0, a1); g.stroke();
+
+    for (let b = 0; b < 2; b++) {
+      const ang = (u * rg.spd + idx * 1.4 + b * Math.PI) % (Math.PI * 2);
+      const normA = ang < 0 ? ang + Math.PI * 2 : ang;
+      const isFront = normA >= 0 && normA <= Math.PI;
+      if ((pass === 'front') === isFront) {
+        const bx = Math.cos(normA) * rx, by = Math.sin(normA) * ry;
+        star4(g, bx, by, 8, 8, WH, depthAlpha);
+        glow(g, bx, by, 14, rg.col, depthAlpha * 0.7);
+      }
+    }
+    g.restore();
+  });
+  g.restore();
+}
+
+// 마법진 가장자리 → 대상으로 조여드는 6가닥 황금 성광 사슬 (앞/뒤 깊이 분리)
+function starChains(g, u, pass) {
+  const fade = cl(1 - pr(u, 0.56, 1.02));
+  if (fade <= 0.01) return;
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  for (let c = 0; c < 6; c++) {
+    const an = (c / 6) * Math.PI * 2 + 0.32;
+    const isFront = Math.sin(an) >= 0;
+    if ((pass === 'front') !== isFront) continue;
+
+    const sx = HP[0] + Math.cos(an) * 152, sy = HP[1] + 36 + Math.sin(an) * 152 * 0.36;
+    const tx = HP[0] + Math.cos(an) * 28,  ty = HP[1] + 8  + Math.sin(an) * 12;
+    const p = eO(pr(u, 0.02 + c * 0.014, 0.22));
+    if (p <= 0) continue;
+
+    const depthA = (pass === 'back' ? 0.52 : 0.96) * fade;
+    const links = 14;
+    for (let i = 0; i < links; i++) {
+      const q = (i / links) * p;
+      const x = lerp(sx, tx, q), y = lerp(sy, ty, q) - Math.sin(q * Math.PI) * 26;
+      g.save();
+      g.translate(x, y);
+      g.rotate(an + (i % 2) * 1.57);
+      g.strokeStyle = RG(i % 2 ? GO : WH, depthA);
+      g.lineWidth = 1.9;
+      g.beginPath(); g.ellipse(0, 0, 5.5, 2.8, 0, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+    const ex = lerp(sx, tx, p), ey = lerp(sy, ty, p) - Math.sin(p * Math.PI) * 26;
+    star4(g, ex, ey, 9, 9, WH, depthA);
+    glow(g, ex, ey, 14, GO, depthA * 0.65);
+  }
+  g.restore();
+}
+
+function render(g, T, o = {}) {
+  const k = o.k || 2;
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.globalCompositeOperation = 'source-over';
+
+  const inStop = T >= HIT && T < HIT + STOP;
+  const ph = T - HIT;
+  let te = T;
+  if (T >= HIT + STOP) te = T - STOP;
+  else if (T > HIT) te = HIT;
+  const dt = T >= HIT + STOP ? T - HIT - STOP + 0.01 : (inStop ? Math.max(0, (ph - 0.06) * 0.2) : -1);
+
+  if (inStop && ph < 0.06) {
+    const w = ph < 0.03;
+    g.fillStyle = w ? '#fffdf8' : '#23148a';
+    g.fillRect(0, 0, W, H);
+    astrolabeBlade(g, HP[0], HP[1] - 4, 1.52, 1, w ? [0, 0, 0] : WH, 1.2, w);
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = w ? '#000' : '#fff';
+    g.beginPath(); g.arc(HP[0], HP[1] - 32, 24, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.roundRect(HP[0] - 36, HP[1] - 4, 72, 74, [26, 26, 8, 8]); g.fill();
+    for (let i = 0; i < 48; i++) {
+      const an = hash(i * 1.7) * Math.PI * 2;
+      const l0 = 42 + hash(i * 4.1) * 18, l1 = l0 + 90 + hash(i * 3.3) * 260;
+      g.strokeStyle = w ? '#000' : '#fff';
+      g.lineWidth = 1 + hash(i * 5.2) * 2.4;
+      g.beginPath();
+      g.moveTo(HP[0] + Math.cos(an) * l0, HP[1] + Math.sin(an) * l0);
+      g.lineTo(HP[0] + Math.cos(an) * l1, HP[1] + Math.sin(an) * l1);
+      g.stroke();
+    }
+    return;
+  }
+
+  const bg = g.createRadialGradient(W / 2, H * 0.48, 12, W / 2, H * 0.5, H * 0.82);
+  bg.addColorStop(0, '#161140');
+  bg.addColorStop(0.55, '#0b0824');
+  bg.addColorStop(1, '#04030b');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 24; i++) {
+    const sx = hash(i * 13.7) * W, sy = hash(i * 29.1) * H * 0.72;
+    const tw = 0.25 + 0.35 * Math.sin(T * 4 + i);
+    g.fillStyle = RG(i % 2 ? SAP : GO, tw);
+    g.fillRect(sx, sy, 1.5, 1.5);
+  }
+  g.globalCompositeOperation = 'source-over';
+
+  g.save();
+  const z = dt < 0 ? 1 + 0.035 * eO(pr(te, 0.08, HIT)) : 1 + 0.095 * Math.exp(-dt * 7.5);
+  g.translate(W / 2, H * 0.5);
+  g.scale(z, z);
+  g.translate(-W / 2, -H * 0.5);
+  if (dt >= 0 && dt < 0.38) {
+    const amp = 11 * Math.exp(-dt * 10.5), f = Math.floor(T * 60);
+    g.translate((hash(f * 3.1) - 0.5) * 2 * amp, (hash(f * 5.7) - 0.5) * amp * 1.5);
+  }
+
+  const ap = pr(te, 0, 0.16);
+  if (dt < 0) {
+    zodiacSeal(g, te * 2.1, 42 + 86 * eO(ap), eO(ap) * 0.92);
+  } else {
+    zodiacSeal(g, dt * 2.0 + 0.65, 128 + 20 * eO(dt / 0.24), cl(1.22 - dt / 0.96));
+    const pa = cl(1 - dt / 0.62);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 7; i++) {
+      const px = HP[0] + (i - 3) * 18;
+      const h = 310 * eO(dt / 0.14) * (1 - Math.abs(i - 3) * 0.13);
+      const gr = g.createLinearGradient(0, HP[1] + 24, 0, HP[1] - h);
+      gr.addColorStop(0, RG(i % 2 ? SAP : IND, 0.48 * pa));
+      gr.addColorStop(1, RG(IND, 0));
+      g.fillStyle = gr;
+      g.fillRect(px - 4.5, HP[1] - h, 9, h + 24);
+    }
+    orbitalCage(g, dt, 'back');
+    starChains(g, dt, 'back');
+  }
+
+  g.globalCompositeOperation = 'source-over';
+  const fl = dt >= 0 ? cl(1 - dt / 0.08) : 0;
+  const sq = dt >= 0 ? Math.exp(-dt * 9) * 0.085 : 0;
+  g.save();
+  g.translate(HP[0], HP[1] + 32);
+  g.scale(1 + sq, 1 - sq);
+  g.translate(-HP[0], -HP[1] - 32);
+  g.fillStyle = fl > 0 ? `rgb(${46 + 209 * fl},${40 + 210 * fl},${92 + 163 * fl})` : '#201a46';
+  g.beginPath(); g.arc(HP[0], HP[1] - 32, 25, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.roundRect(HP[0] - 40, HP[1] - 4, 80, 82, [28, 28, 8, 8]); g.fill();
+  g.restore();
+
+  if (dt < 0) {
+    const R = 42 + 86 * eO(ap);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 34; i++) {
+      const ph2 = (te * 1.45 + hash(i * 1.9)) % 1;
+      const an = hash(i * 3.1) * Math.PI * 2;
+      const r = R * (1 - ph2 * 0.18);
+      const mx = HP[0] + Math.cos(an) * r;
+      const my = HP[1] + 36 + Math.sin(an) * r * 0.36 - ph2 * 82;
+      glow(g, mx, my, 2.5 + hash(i) * 3, i % 3 ? GO : SAP, 0.85 * (1 - ph2) * ap);
+    }
+
+    const f = eI(pr(te, 0.10, HIT));
+    const ky = lerp(-175, HP[1] - 4, f);
+    const sc = lerp(0.65, 1.32, f);
+    for (let i = 1; i <= 6; i++) {
+      const f2 = eI(pr(te - i * 0.012, 0.10, HIT));
+      if (f2 > 0) astrolabeBlade(g, HP[0], lerp(-175, HP[1] - 4, f2), lerp(0.65, 1.32, f2), 0.14 * (1 - i / 7), IND, te * 5);
+    }
+    if (te > 0.09) astrolabeBlade(g, HP[0], ky, sc, cl(pr(te, 0.08, 0.15)), SAP, te * 6);
+
+    g.globalCompositeOperation = 'lighter';
+    g.strokeStyle = RG(WH, 0.42 * f);
+    g.lineWidth = 1.1;
+    for (let i = 0; i < 12; i++) {
+      const lx = HP[0] + (hash(i * 2.3) - 0.5) * 68;
+      g.beginPath(); g.moveTo(lx, ky - 115); g.lineTo(lx, ky - 115 - 120 * f - hash(i * 5) * 75); g.stroke();
+    }
+  }
+
+  if (dt >= 0) {
+    const u = dt;
+    g.globalCompositeOperation = 'lighter';
+
+    for (let r = 0; r < 4; r++) {
+      const uu = cl((u - r * 0.045) / 0.42);
+      if (uu > 0 && uu < 1) {
+        const rx = 28 + 235 * eO(uu);
+        g.strokeStyle = RG(r % 2 ? SAP : GO, (1 - uu) * 0.95);
+        g.lineWidth = (4.8 - r) * (1 - uu) + 1;
+        g.beginPath(); g.ellipse(HP[0], HP[1] + 36, rx, rx * 0.36, 0, 0, Math.PI * 2); g.stroke();
+      }
+    }
+
+    orbitalCage(g, u, 'front');
+    starChains(g, u, 'front');
+
+    glow(g, HP[0], HP[1] + 4, 128 * cl(1 - u / 0.24), IND, 0.45 * cl(1 - u / 0.24));
+    star4(g, HP[0], HP[1] + 2, 118 * cl(1 - u / 0.18), 22 * cl(1 - u / 0.18), WH, cl(1 - u / 0.18));
+
+    for (let i = 0; i < 76; i++) {
+      const st = hash(i * 2.1) * 0.26, uu = u - st;
+      if (uu < 0) continue;
+      const a = cl(1 - uu / 0.85);
+      const an = hash(i * 3.7) * Math.PI * 2;
+      const rad = 22 + hash(i * 1.3) * 138 * eO(uu / 0.42);
+      const px = HP[0] + Math.cos(an) * rad;
+      const py = HP[1] + 18 + Math.sin(an) * rad * 0.38 - uu * (48 + hash(i * 7.1) * 125);
+      glow(g, px, py, 1.8 + hash(i * 9.3) * 3.4, i % 3 === 0 ? GO : i % 2 ? SAP : IND, a * 0.92);
+    }
+
+    astrolabeBlade(g, HP[0], HP[1] - 4, 1.30, cl(1 - pr(u, 0.32, 0.85)), GO, u * 4.5 + 1.2);
+  }
+
+  g.restore();
+
+  const vg = g.createRadialGradient(W / 2, H * 0.5, H * 0.32, W / 2, H * 0.5, H * 0.80);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.58)');
+  g.fillStyle = vg;
+  g.globalCompositeOperation = 'source-over';
+  g.fillRect(0, 0, W, H);
+}
+
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let sp = 1, t0 = performance.now(), play = true;
+function loop(n) {
+  if (play) {
+    const T = ((n - t0) / 1000) * sp;
+    if (T > 1.75) { play = false; render(g, 0.48); }
+    else render(g, T);
+  }
+  requestAnimationFrame(loop);
+}
+document.getElementById('p').onclick = cv.onclick = () => { t0 = performance.now(); play = true; };
+document.getElementById('sl').onclick = e => { sp = sp === 1 ? 0.4 : 1; e.target.textContent = sp === 1 ? '0.4x' : '1x'; t0 = performance.now(); play = true; };
+
+const st = document.getElementById('s');
+[0.07, 0.15, 0.22, 0.28, 0.325, 0.355, 0.43, 0.49, 0.58, 0.72, 0.96, 1.35].forEach(t => {
+  const c = document.createElement('canvas');
+  c.width = 200; c.height = 267;
+  c.title = `${t.toFixed(2)}s`;
+  c.onclick = () => { play = false; render(g, t); };
+  st.appendChild(c);
+  render(c.getContext('2d'), t, { k: 200 / W });
+});
+requestAnimationFrame(loop);
+window.__r = render;
+</script>
+</body>
+</html>
