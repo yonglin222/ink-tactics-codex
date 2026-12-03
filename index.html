@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>잉크 택틱스: 소녀의 탑 — 20인 캐릭터 설명집</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">INK TACTICS · MAIDEN SPIRE · v1.16</div>
+      <h1>20인 캐릭터 설명집</h1>
+      <p class="hero-sub">10직업 × 2명 · 6속성 · 8대 덱 컨셉 · 대표 일러스트 외형 &amp; 전투 연출 DNA</p>
+      <div class="hero-stats">
+        <span><b>20</b> SSR 소녀</span>
+        <span><b>10</b> 직업</span>
+        <span><b>8</b> 덱 컨셉</span>
+        <span><b>6</b> 연출 패밀리</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 검색 & 필터 바 -->
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-ic">🔍</span>
+          <input id="search-input" type="search" placeholder="이름, 콘셉트, 스킬명, 무기명, 덱 검색..." autocomplete="off" />
+          <button id="search-clear" class="search-clear hidden" type="button" aria-label="지우기">✕</button>
+        </div>
+        <button id="toggle-overview" class="btn-outline" type="button">📚 덱 · 패밀리 요약</button>
+      </div>
+
+      <!-- 필터 그룹 -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">직업</span>
+          <div id="job-chips" class="chips"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">속성</span>
+          <div id="attr-chips" class="chips"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">8대 덱</span>
+          <div id="deck-chips" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <span id="result-count">총 20명 표시 중</span>
+        <button id="reset-filters" class="btn-link hidden" type="button">필터 초기화</button>
+      </div>
+    </section>
+
+    <!-- 접이식 8대 덱 & 6대 시각 패밀리 요약 -->
+    <section id="overview-panel" class="overview-panel hidden">
+      <div class="ov-block">
+        <h2>⚔ v1.16 8대 덱 컨셉</h2>
+        <div id="deck-overview" class="ov-grid"></div>
+      </div>
+      <div class="ov-block">
+        <h2>🎨 전투 연출 6대 시각 패밀리</h2>
+        <div id="family-overview" class="ov-grid"></div>
+      </div>
+    </section>
+
+    <!-- 20명 카드 그리드 -->
+    <section id="char-grid" class="char-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <p>《잉크 택틱스: 소녀의 탑》 캐릭터 설명집 · v1.16 기준 (대표 일러스트 `개발자` 프리셋)</p>
+  </footer>
+
+  <!-- 캐릭터 상세 모달 -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-topbar">
+        <div class="modal-nav">
+          <button id="prev-char" class="nav-btn" type="button" aria-label="이전 캐릭터">◀ 이전</button>
+          <span id="modal-counter" class="modal-counter">01 / 20</span>
+          <button id="next-char" class="nav-btn" type="button" aria-label="다음 캐릭터">다음 ▶</button>
+        </div>
+        <button id="close-modal" class="close-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 복사 토스트 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
