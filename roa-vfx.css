@@ -58,6 +58,10 @@ body.roa-theme {
 .ver-badge.rv6 { background: linear-gradient(90deg, #7ef2ea, #f7c548); color: #07141e; }
 .ver-badge.rv7 { background: linear-gradient(90deg, #ffd252, #ff7b2e); color: #170d06; }
 .ver-badge.rv8 { background: linear-gradient(90deg, #fffdf5, #e02f47); color: #140812; }
+.ver-badge.rv9 { background: linear-gradient(90deg, #74f0ec, #e02840); color: #071019; }
+.ver-badge.rv10 { background: linear-gradient(90deg, #ffd048, #d62d58); color: #130815; }
+.ver-badge.rv11 { background: linear-gradient(90deg, #54f2b5, #ffd24a); color: #081214; }
+.ver-badge.rv12 { background: linear-gradient(90deg, #ffe566, #2a9df4); color: #081020; }
 
 .roa-new4-wrap {
   background: linear-gradient(135deg, rgba(217, 43, 58, 0.14), rgba(245, 192, 76, 0.14)) !important;

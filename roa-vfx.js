@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.ROA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,8 +20,8 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v5",
-    skill: "skill2",
+    version: "v9",
+    skill: "ult",
     mode: "battle",
     speed: 1,
     loop: false,
@@ -126,7 +126,13 @@
       if (!btn) return;
       const b = btn.querySelector("b");
       if (b) b.textContent = sk.name.replace(/[「」]/g, "");
+      const sm = btn.querySelector("small");
+      if (sm) sm.textContent = sk.effect;
     });
+    const ciTitle = cutinEl && cutinEl.querySelector(".ci-title");
+    if (ciTitle && v.SKILLS.ult) {
+      ciTitle.textContent = v.SKILLS.ult.name.replace(/[「」]/g, "").split("·")[0].trim();
+    }
 
     renderStudio();
   }
@@ -219,69 +225,111 @@
       const painter = v.createPainter(ctx, canvas.width, canvas.height);
       v.RENDERERS[skillId](painter, canvas.width, canvas.height, t, { soloSprite: false });
 
+      const isFreeKit = ["v9", "v10", "v11", "v12"].includes(v.id);
+
       if (skillId === "basic") {
         if (!step1 && t >= 0.30) {
           step1 = true;
           const ef1 = slotEl("ef1");
           if (ef1) { ef1.classList.add("hit-flash"); setTimeout(() => ef1.classList.remove("hit-flash"), 210); }
           triggerShake(false);
-          addPop("ef1", "-1,480", "atk");
+          addPop("ef1", v.id === "v9" ? "-1,640 출혈!" : v.id === "v11" ? "-920 ×2!" : "-1,480", "atk");
         }
         if (!step2 && t >= 0.52) {
           step2 = true;
           if (roaEl) {
             roaEl.classList.add("invul-glow");
             setTag("roa", "반격 1회", "counter");
-            addPop("roa", "반격 태세 +1", "gold");
+            addPop("roa", v.id === "v12" ? "속도↑ · 반격 +1" : "반격 태세 +1", "gold");
           }
         }
       } else if (skillId === "skill1") {
         if (!step1 && t >= 0.34) {
           step1 = true;
           triggerShake(true);
-          ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"].forEach((id) => {
-            const u = slotEl(id);
-            if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 220); }
-            setTag(id, "도발", "taunt");
-            addPop(id, "도발!", "gold");
-          });
+          if (v.id === "v9") {
+            ["ef0", "ef1", "ef2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 220); }
+              setTag(id, "도발", "taunt");
+              addPop(id, "-1,820 도발!", "crit");
+            });
+          } else if (v.id === "v10" || v.id === "v12") {
+            ["af0", "roa", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) u.classList.add("shield-glow");
+              setTag(id, v.id === "v10" ? "회피+20%" : "속도+20", "def");
+              addPop(id, v.id === "v10" ? "먹물 장막!" : "태풍 가속!", "buff");
+            });
+          } else {
+            ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 220); }
+              setTag(id, "도발", "taunt");
+              addPop(id, "도발!", "gold");
+            });
+          }
         }
         if (!step2 && t >= 0.46) {
           step2 = true;
           if (roaEl) {
             roaEl.classList.add("shield-glow");
-            setTag("roa", "방어 +25%", "def");
-            addPop("roa", "방어 +25% (2턴)", "buff");
+            setTag("roa", v.id === "v11" ? "금화 보호막" : "방어 +25%", "def");
+            addPop("roa", v.id === "v11" ? "불사 금화 갑옷!" : "방어 강화!", "buff");
           }
         }
       } else if (skillId === "skill2") {
-        cannonHits.forEach((h) => {
-          if (!h.done && t >= h.at) {
-            h.done = true;
-            const u = slotEl(h.id);
-            if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
-            triggerShake(!!h.crit);
-            addPop(h.id, h.dmg, h.crit ? "crit" : "atk");
+        if (isFreeKit) {
+          const hitAt = v.id === "v9" ? 0.56 : v.id === "v10" ? 0.34 : v.id === "v11" ? 0.38 : 0.48;
+          if (!step1 && t >= hitAt) {
+            step1 = true;
+            triggerShake(true);
+            const list = v.id === "v10" ? ["ef1", "eb1"] : ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"];
+            list.forEach((id) => {
+              const u = slotEl(id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 240); }
+              const popTxt = v.id === "v9" ? "-1,860 방깎!" : v.id === "v10" ? "-2,480 속박!" : v.id === "v11" ? "-1,950 공깎!" : "-2,140 감전!";
+              addPop(id, popTxt, "crit");
+              if (v.id === "v10") setTag(id, "속박", "taunt");
+            });
           }
-        });
+        } else {
+          cannonHits.forEach((h) => {
+            if (!h.done && t >= h.at) {
+              h.done = true;
+              const u = slotEl(h.id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
+              triggerShake(!!h.crit);
+              addPop(h.id, h.dmg, h.crit ? "crit" : "atk");
+            }
+          });
+        }
       } else if (skillId === "ult") {
-        const hitT = v.id === "v1" ? 0.22 : 0.31;
+        const hitT = v.id === "v1" ? 0.22 : v.id === "v9" ? 0.43 : v.id === "v11" ? 0.41 : v.id === "v10" ? 0.25 : 0.32;
         if (!step1 && t >= hitT) {
           step1 = true;
           triggerShake(true);
+          if (isFreeKit) {
+            ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 260); }
+              const uDmg = v.id === "v9" ? "-3,120 출혈!" : v.id === "v10" ? "-2,940 속박!" : v.id === "v11" ? "-2,680 역전!" : "-2,890 감전!";
+              addPop(id, uDmg, "crit");
+            });
+          }
           if (roaEl) {
             roaEl.classList.add("invul-glow");
             setTag("roa", "반격 3회", "counter");
-            addPop("roa", "해적 깃발 · 반격 3회!", "gold");
+            addPop("roa", "반격 3회 각성!", "gold");
           }
         }
-        if (!step2 && t >= 0.48) {
+        if (!step2 && t >= 0.52) {
           step2 = true;
           ["af0", "roa", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
             const u = slotEl(id);
             if (u) u.classList.add("shield-glow");
-            setTag(id, "공·방+15%", "buff");
-            if (id !== "roa") addPop(id, "공·방 +15%", "gold");
+            setTag(id, v.id === "v12" ? "속도+30" : v.id === "v11" ? "회복+버프" : "공·방+15%", "buff");
+            if (id !== "roa") addPop(id, v.id === "v11" ? "시간 역전 회복!" : v.id === "v12" ? "태풍 가속!" : "공·방 +15%", "gold");
           });
         }
       }
@@ -502,7 +550,7 @@
     $("btn-loop").textContent = "🔁 반복: OFF";
     $("btn-loop").classList.remove("active");
     const targetSkill = state.skill;
-    const batch = ["v5", "v6", "v7", "v8"].filter((k) => VERSIONS[k]);
+    const batch = ["v9", "v10", "v11", "v12"].filter((k) => VERSIONS[k]);
     if (!batch.length) return;
     state.playQueue = batch.slice(1).map((ver) => ({ ver, skill: targetSkill }));
     playSkill(targetSkill, batch[0]);
@@ -557,5 +605,5 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
 
   syncVersionUI();
-  playSkill("skill2", "v5");
+  playSkill("ult", "v9");
 })();

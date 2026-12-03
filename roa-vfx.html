@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>#02 로아 — 전용 도트 스킬 이펙트 시각화 &amp; 자유 프롬프트</title>
-  <link rel="stylesheet" href="sera-vfx.css?v=20261204a" />
-  <link rel="stylesheet" href="roa-vfx.css?v=20261204a" />
+  <link rel="stylesheet" href="sera-vfx.css?v=20261204b" />
+  <link rel="stylesheet" href="roa-vfx.css?v=20261204b" />
 </head>
 <body class="roa-theme">
   <header class="top-header">
@@ -16,7 +16,7 @@
           <div class="badge-row">
             <span class="badge-gold">#02 로아 · ROA</span>
             <span class="badge-crim">광휘(반격 탱커) · 서사</span>
-            <span class="badge-soft">8버전 × 4스킬 (32종)</span>
+            <span class="badge-soft">12버전 × 4스킬 (48종)</span>
           </div>
           <h1>바다를 달리는 해적 선장 — 전용 도트 스킬 이펙트</h1>
           <p class="header-concept">붉은 삼각 해적모 · 청백 깃털 · 진홍/황금 안감 롱코트 · 오른손 금장 갈고리 · 황금 순풍과 청록 파도</p>
@@ -43,55 +43,75 @@
         </div>
       </div>
 
-      <!-- 기존 1차 4버전 선택 바 (v1~v4) -->
-      <div class="version-bar roa-ver-bar" id="version-bar" role="tablist" aria-label="1차 이펙트 버전 선택">
+      <!-- 기존 1~2차 버전 선택 바 (v1~v8) -->
+      <div class="version-bar roa-ver-bar" id="version-bar" role="tablist" aria-label="기존 버전 선택">
         <button class="ver-btn" data-ver="v1" type="button">
-          <span class="ver-badge rv1">시안 v1</span>
+          <span class="ver-badge rv1">v1</span>
           <b>v1 · 해수 정통</b>
-          <small>갈고리·흑철닻·4포격·진홍기</small>
+          <small>갈고리·흑철닻·4포격</small>
         </button>
         <button class="ver-btn" data-ver="v2" type="button">
-          <span class="ver-badge rv2">시안 v2</span>
+          <span class="ver-badge rv2">v2</span>
           <b>v2 · 폭풍 유령선</b>
-          <small>X커틀러스·쇠사슬·현측포·갈레온</small>
+          <small>X커틀러스·현측포·갈레온</small>
         </button>
         <button class="ver-btn" data-ver="v3" type="button">
-          <span class="ver-badge rv3">시안 v3</span>
+          <span class="ver-badge rv3">v3</span>
           <b>v3 · 심해 와류</b>
-          <small>해류훅·소용돌이·수뢰·천해나침반</small>
+          <small>해류훅·소용돌이·나침반</small>
         </button>
         <button class="ver-btn" data-ver="v4" type="button">
-          <span class="ver-badge rv4">시안 v4</span>
+          <span class="ver-badge rv4">v4</span>
           <b>v4 · 황금 보물선</b>
-          <small>나침반침·12방위닻·화약꽃·보물비</small>
+          <small>나침반침·화약꽃·보물비</small>
+        </button>
+        <button class="ver-btn" data-ver="v5" type="button">
+          <span class="ver-badge rv5">v5</span>
+          <b>v5 · 쌍검 난무</b>
+          <small>갈고리발도·데드맨즈4연참</small>
+        </button>
+        <button class="ver-btn" data-ver="v6" type="button">
+          <span class="ver-badge rv6">v6</span>
+          <b>v6 · 파도 가르기</b>
+          <small>파도어퍼컷·쌍룡파도칼날</small>
+        </button>
+        <button class="ver-btn" data-ver="v7" type="button">
+          <span class="ver-badge rv7">v7</span>
+          <b>v7 · 건슬링어</b>
+          <small>퀵드로우·4연데드아이</small>
+        </button>
+        <button class="ver-btn" data-ver="v8" type="button">
+          <span class="ver-badge rv8">v8</span>
+          <b>v8 · 보물지도</b>
+          <small>깃털일섬·X마크폭격</small>
         </button>
       </div>
 
-      <!-- 신규 2차: 어택 스킬 전면 초기화 & 리빌드 4종 (v5~v8) -->
-      <div class="v10-batch-wrap roa-new4-wrap" role="tablist" aria-label="어택 스킬 전면 리빌드 4종 선택">
+      <!-- 신규 3차: 기존 스킬 틀 완전 탈피! 스킬 자체를 새로 만든 완전 신작 키트 4종 (v9~v12) -->
+      <div class="v10-batch-wrap roa-new4-wrap" role="tablist" aria-label="완전 신작 스킬 키트 4종 선택">
         <div class="v10-batch-head">
-          <span>🔥 <b>어택 스킬 전면 초기화 &amp; 리빌드 4종 (v5~v8)</b> — 기본공격 &amp; 스킬 2를 컨셉·기술명부터 새로 설계</span>
+          <span>⚡ <b>완전 신작 스킬 키트 4종 (v9~v12)</b> — 기존 닻·대포·깃발 틀을 전부 버리고 스킬부터 백지 신설계!</span>
         </div>
         <div class="v10-batch-bar">
-          <button class="ver-btn active" data-ver="v5" type="button">
-            <span class="ver-badge rv5">NEW v5</span>
-            <b>v5 · 쌍검 난무 선장</b>
-            <small>갈고리 발도 · 데드맨즈 4연참</small>
+          <button class="ver-btn active" data-ver="v9" type="button">
+            <span class="ver-badge rv9">NEW v9</span>
+            <b>v9 · 메갈로돈 백상아리</b>
+            <small>상어물기·등지느러미·거대아가리</small>
           </button>
-          <button class="ver-btn" data-ver="v6" type="button">
-            <span class="ver-badge rv6">NEW v6</span>
-            <b>v6 · 파도 가르기</b>
-            <small>파도 어퍼컷 · 쌍룡 파도칼날</small>
+          <button class="ver-btn" data-ver="v10" type="button">
+            <span class="ver-badge rv10">NEW v10</span>
+            <b>v10 · 크라켄 심해 여제</b>
+            <small>촉수채찍·먹물장막·거대눈8촉수</small>
           </button>
-          <button class="ver-btn" data-ver="v7" type="button">
-            <span class="ver-badge rv7">NEW v7</span>
-            <b>v7 · 플린트락 건슬링어</b>
-            <small>퀵드로우 · 4연 데드아이 속사</small>
+          <button class="ver-btn" data-ver="v11" type="button">
+            <span class="ver-badge rv11">NEW v11</span>
+            <b>v11 · 저주 모래시계</b>
+            <small>금화튕기기·유령선·180°역전</small>
           </button>
-          <button class="ver-btn" data-ver="v8" type="button">
-            <span class="ver-badge rv8">NEW v8</span>
-            <b>v8 · 보물지도 대항해</b>
-            <small>깃털 일섬 · X마크 수직폭격</small>
+          <button class="ver-btn" data-ver="v12" type="button">
+            <span class="ver-badge rv12">NEW v12</span>
+            <b>v12 · 태풍의 눈</b>
+            <small>바람장벽·쌍용오름·5연낙뢰</small>
           </button>
         </div>
       </div>
@@ -186,9 +206,9 @@
       <div class="control-bar">
         <div class="ctrl-left">
           <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
-          <button id="btn-compare-new4" class="btn-ghost btn-new4" type="button">✨ 신작 4종(v5→v8) 연속 비교</button>
+          <button id="btn-compare-new4" class="btn-ghost btn-new4" type="button">✨ 신작 4종(v9→v12) 연속 비교</button>
           <button id="btn-showcase" class="btn-ghost" type="button">🎬 이 버전 4종 스킬 시연</button>
-          <button id="btn-compare-ver" class="btn-ghost" type="button">🔀 전체 v1→v8 비교</button>
+          <button id="btn-compare-ver" class="btn-ghost" type="button">🔀 전체 v1→v12 비교</button>
           <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
         </div>
         <div class="ctrl-right">
@@ -252,8 +272,9 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="engines/roa-v1-v4.js?v=20261204a"></script>
-  <script src="engines/roa-v5-v8.js?v=20261204a"></script>
-  <script src="roa-vfx.js?v=20261204a"></script>
+  <script src="engines/roa-v1-v4.js?v=20261204b"></script>
+  <script src="engines/roa-v5-v8.js?v=20261204b"></script>
+  <script src="engines/roa-v9-v12.js?v=20261204b"></script>
+  <script src="roa-vfx.js?v=20261204b"></script>
 </body>
 </html>
