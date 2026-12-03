@@ -1,7 +1,6 @@
 (function () {
   const chars = window.CHARACTERS || [];
   const decks = window.DECK_LIST || [];
-  const families = window.VFX_FAMILIES || [];
   const deckMap = Object.fromEntries(decks.map((d) => [d.id, d]));
 
   const JOBS = ["전체", "광휘", "연옥", "낙원", "여명", "월영", "침식", "공명", "몽환", "왜곡", "윤회"];
@@ -77,17 +76,6 @@
       </div>`
       )
       .join("");
-
-    $("family-overview").innerHTML = families
-      .map(
-        (f) => `
-      <div class="ov-card">
-        <div class="ov-title">${f.name}</div>
-        <div class="ov-desc">${f.desc}</div>
-        <div class="ov-members">${f.members.join(" · ")}</div>
-      </div>`
-      )
-      .join("");
   }
 
   function getFiltered() {
@@ -99,7 +87,7 @@
       if (!q) return true;
       const hay = [
         c.name, c.id, c.concept, c.tagline, c.job, c.role, c.attr, c.deckRole,
-        c.visual, c.personality, c.vfxFamily, c.vfxDna.motif,
+        c.visual, c.personality,
         ...Object.values(c.skills), ...c.passives, ...c.weapons,
         ...c.decks.map((id) => (deckMap[id] ? deckMap[id].name : "")),
       ]
@@ -197,7 +185,6 @@
           <div class="detail-head-meta">
             <span class="card-attr-badge attr-${c.attr}" style="position:static">${c.attr}</span>
             <span class="mini-tag">${c.job} (${c.role})</span>
-            <span class="mini-tag">${c.vfxFamily}</span>
           </div>
           <h2 id="modal-title" class="detail-name">#${noStr} ${c.name}</h2>
           <div class="detail-concept">${c.concept} · "${c.tagline}"</div>
@@ -229,16 +216,6 @@
           <div class="skill-row"><span class="sk-badge sk-s2">스킬 2</span><div class="sk-desc">${c.skills.skill2}</div></div>
           <div class="skill-row"><span class="sk-badge sk-ult">궁극기</span><div class="sk-desc">${c.skills.ult}</div></div>
           ${passiveRows}
-        </div>
-      </section>
-
-      <section class="sec-card">
-        <h3 class="sec-title">✨ 전투 연출 DNA (백지 재설계 기준)</h3>
-        <p class="sec-text" style="margin-bottom:10px;color:var(--gold)"><b>핵심 모티프:</b> ${c.vfxDna.motif}</p>
-        <div class="skill-list">
-          <div class="skill-row"><span class="sk-badge sk-basic">기본 연출</span><div class="sk-desc">${c.vfxDna.basic}</div></div>
-          <div class="skill-row"><span class="sk-badge sk-s1">스킬 연출</span><div class="sk-desc">${c.vfxDna.skill}</div></div>
-          <div class="skill-row"><span class="sk-badge sk-ult">궁극기</span><div class="sk-desc">${c.vfxDna.ult}</div></div>
         </div>
       </section>
 
