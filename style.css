@@ -776,6 +776,10 @@ body {
   background: linear-gradient(90deg, #ffe28a, #f27457);
   color: #160a0d;
 }
+.hero-vfx-btn.rize {
+  background: linear-gradient(90deg, #ffd6e2, #ff4d7a);
+  color: #18060d;
+}
 .hero-vfx-btn:hover {
   transform: translateY(-1px);
   filter: brightness(1.08);

@@ -8,6 +8,7 @@
   const VFX_STUDIO_MAP = {
     sera: "sera-vfx.html",
     roa: "roa-vfx.html",
+    rize: "rize-vfx.html",
   };
 
   const state = {

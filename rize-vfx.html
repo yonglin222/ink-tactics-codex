@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>#03 리제 — 전용 도트 스킬 이펙트 시각화 &amp; 자유 프롬프트 (PRO v2)</title>
+  <link rel="stylesheet" href="sera-vfx.css?v=20261204d" />
+  <link rel="stylesheet" href="roa-vfx.css?v=20261204d" />
+  <link rel="stylesheet" href="rize-vfx.css?v=20261204d" />
+</head>
+<body class="rize-theme">
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <img class="header-avatar" src="img/full/rize.webp" alt="리제" />
+        <div>
+          <div class="badge-row">
+            <span class="badge-rize-main">#03 리제 · RIZE</span>
+            <span class="badge-crim">연옥(흡혈 딜탱) · 금서</span>
+            <span class="badge-soft">👑 전 4버전 PRO 엔진 v2 (16종)</span>
+          </div>
+          <h1>밤을 걷는 흡혈귀 귀족 — 전용 도트 스킬 이펙트</h1>
+          <p class="header-concept">은백발 단발 · 진홍 눈동자 · 박쥐 머리핀 · 루비 와인잔 · 칠흑/진홍 안감 박쥐 망토 · 진홍 실크 리본</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-nav" href="sera-vfx.html">#01 세라</a>
+        <a class="btn-nav" href="roa-vfx.html">#02 로아</a>
+        <a class="btn-back" href="./">📖 20인 설명집</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 인터랙티브 도트 이펙트 무대 -->
+    <section class="panel stage-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🦇 실시간 도트 스킬 이펙트 시각화 무대 (PRO 엔진 v2 · 300×400 HD)</h2>
+          <p id="ver-desc" class="panel-sub">v1 · 진홍 혈연 &amp; 박쥐 군단 (PRO v2)</p>
+        </div>
+        <div class="mode-pills">
+          <button id="mode-battle" class="pill active" type="button">⚔ 전장 합성 보기</button>
+          <button id="mode-solo" class="pill" type="button">🌑 도트 단독 보기</button>
+        </div>
+      </div>
+
+      <!-- 4버전 PRO v2 선택 바 -->
+      <div class="version-bar roa-ver-bar rize-ver-bar" id="version-bar" role="tablist" aria-label="리제 PRO v2 4버전 선택">
+        <button class="ver-btn active" data-ver="v1" type="button">
+          <span class="ver-badge zv1">PRO v1</span>
+          <b>v1 · 블러드 문 &amp; 박쥐</b>
+          <small>클로3연·혈창·20박쥐·박쥐대날개</small>
+        </button>
+        <button class="ver-btn" data-ver="v2" type="button">
+          <span class="ver-badge zv2">PRO v2</span>
+          <b>v2 · 루비 와인 &amp; 장미</b>
+          <small>와인채찍·가시덩굴·잔파쇄·대장미</small>
+        </button>
+        <button class="ver-btn" data-ver="v3" type="button">
+          <span class="ver-badge zv3">PRO v3</span>
+          <b>v3 · 피의 대낫 &amp; 연옥</b>
+          <small>혈낫일섬·불기둥·360°쌍낫·X단죄</small>
+        </button>
+        <button class="ver-btn" data-ver="v4" type="button">
+          <span class="ver-badge zv4">PRO v4</span>
+          <b>v4 · 은빛 개기월식</b>
+          <small>레이피어·월광사슬·5검·고딕성당</small>
+        </button>
+      </div>
+
+      <!-- 4종 스킬 시전 버튼 바 -->
+      <div class="skill-bar">
+        <button class="sk-btn" data-skill="basic" type="button">
+          <span class="sk-tag basic">기본공격</span>
+          <b>진홍 손톱 일섬 &amp; 흡혈</b>
+          <small>단일 115%, 준 피해의 30% 흡혈</small>
+        </button>
+        <button class="sk-btn" data-skill="skill1" type="button">
+          <span class="sk-tag s1">스킬 1</span>
+          <b>피의 연회 · 혈창 관통</b>
+          <small>같은 세로줄 160% + 출혈 1중첩</small>
+        </button>
+        <button class="sk-btn" data-skill="skill2" type="button">
+          <span class="sk-tag s2">스킬 2</span>
+          <b>박쥐 떼 습격 · 크림슨 스웜</b>
+          <small>랜덤 3명 120%, 흡혈 30%</small>
+        </button>
+        <button class="sk-btn active" data-skill="ult" type="button">
+          <span class="sk-tag ult">궁극기</span>
+          <b>진홍의 밤 · 블러드 문 대연회</b>
+          <small>적 전체 230%, 흡혈 30%+보호막</small>
+        </button>
+      </div>
+
+      <!-- 무대 본체 -->
+      <div id="stage-frame" class="stage-frame battle-mode">
+        <div class="battle-bg" id="battle-bg">
+          <div class="side-label enemy-label">ENEMY FORMATION (앞줄 3 · 뒷줄 3)</div>
+          <div class="row enemy-back" id="enemy-back">
+            <div class="unit-slot enemy" data-slot="eb0"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb1"><span class="u-role">적 보스</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb2"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row enemy-front" id="enemy-front">
+            <div class="unit-slot enemy" data-slot="ef0"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef1"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef2"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+
+          <div class="stage-divider"><span>VS</span></div>
+
+          <div class="row ally-front" id="ally-front">
+            <div class="unit-slot ally" data-slot="af0"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:82%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally sera-card rize-card" data-slot="rize">
+              <img src="img/rize.webp" alt="리제" />
+              <span class="sera-name">리제</span>
+              <div class="u-hp"><i id="rize-hp-bar" style="width:58%"></i><em class="u-sh" style="width:0%"></em></div>
+              <div class="u-tags"></div>
+            </div>
+            <div class="unit-slot ally" data-slot="af2"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:76%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row ally-back" id="ally-back">
+            <div class="unit-slot ally" data-slot="ab0"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:88%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab1"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:91%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab2"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:74%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="side-label ally-label">ALLY FORMATION (리제 · 연옥 흡혈 딜탱)</div>
+        </div>
+
+        <canvas id="vfx-canvas" width="300" height="400"></canvas>
+
+        <!-- 리제 궁극기 시네마틱 일러스트 컷인 오버레이 -->
+        <div id="ult-cutin" class="ult-cutin rize-cutin hidden" aria-hidden="true">
+          <div class="ci-bg"></div>
+          <div class="ci-rays"></div>
+          <div class="ci-band">
+            <div class="ci-halo-ring"></div>
+            <img class="ci-art" src="img/full/rize.webp" alt="리제 궁극기 컷인" />
+            <div class="ci-sheen"></div>
+          </div>
+          <div class="ci-sparks">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="ci-text">
+            <span class="ci-sub">ULTIMATE · 금서 · 연옥</span>
+            <strong class="ci-title">진홍의 밤</strong>
+            <em class="ci-quote">"연옥의 불꽃에 녹아내려라."</em>
+          </div>
+          <div class="ci-flash"></div>
+        </div>
+
+        <div id="grid-overlay" class="grid-overlay hidden"></div>
+        <div id="stage-banner" class="stage-banner hidden"></div>
+        <div id="float-layer" class="float-layer"></div>
+      </div>
+
+      <!-- 제어 바 -->
+      <div class="control-bar">
+        <div class="ctrl-left">
+          <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
+          <button id="btn-compare-ver" class="btn-ghost btn-new4" type="button">✨ 이 스킬 v1→v4 연속 비교</button>
+          <button id="btn-showcase" class="btn-ghost" type="button">🎬 이 버전 4종 스킬 시연</button>
+          <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
+        </div>
+        <div class="ctrl-right">
+          <div class="speed-group" role="group" aria-label="재생 속도">
+            <button class="sp-btn" data-sp="0.5" type="button">0.5×</button>
+            <button class="sp-btn active" data-sp="1" type="button">1×</button>
+            <button class="sp-btn" data-sp="1.5" type="button">1.5×</button>
+          </div>
+          <button id="btn-cutin" class="btn-ghost active" type="button">🌟 궁 컷인: ON</button>
+          <button id="btn-grid" class="btn-ghost" type="button">▦ 픽셀 격자</button>
+        </div>
+      </div>
+
+      <!-- 스프라이트 시트 프레임 뷰어 -->
+      <div class="sheet-box">
+        <div class="sheet-head">
+          <div>
+            <strong id="sheet-title">스프라이트 시트 프레임 분해</strong>
+            <span id="sheet-meta" class="sheet-meta"></span>
+          </div>
+          <button id="btn-dl-sheet" class="btn-outline-sm" type="button">⬇ 스프라이트 시트 PNG 저장</button>
+        </div>
+        <div id="sheet-strip" class="sheet-strip"></div>
+        <div id="frame-caption" class="frame-caption"></div>
+      </div>
+    </section>
+
+    <!-- 2. 선택된 버전의 자유 팔레트 (고정 부정 프롬프트 없음) -->
+    <section class="panel spec-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎨 선택된 버전의 자유 팔레트 (클릭 시 HEX 복사)</h2>
+          <p class="panel-sub">모든 버전이 PRO 엔진 v2(300×400 HD 픽셀화 가산 블룸 · 노이즈 침식 · 5레이어 입체 구도)로 구동됩니다.</p>
+        </div>
+      </div>
+
+      <div id="palette-grid" class="palette-grid"></div>
+
+      <div class="free-prompt-banner">
+        <span>🔓 <b>고정 부정 프롬프트 없음 · 100% PRO 엔진 v2</b></span>
+        <p>버전마다 자유로운 색감·무기·실루엣을 탐색할 수 있도록 고정 네거티브 잠금을 두지 않았습니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. 스킬별 자유 프롬프트 카드 4종 -->
+    <section class="panel prompts-panel">
+      <div class="panel-head">
+        <div>
+          <h2>📜 리제 스킬별 전용 도트 이펙트 프롬프트 (선택된 버전 4종)</h2>
+          <p class="panel-sub">상단에서 v1~v4 버전을 바꾸면 4종 스킬의 영문/한글 프롬프트와 프레임 설명이 함께 전환됩니다.</p>
+        </div>
+      </div>
+
+      <div id="prompt-cards" class="prompt-cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    《잉크 택틱스: 소녀의 탑》 #03 리제 전용 도트 스킬 이펙트 스튜디오 · <a href="sera-vfx.html">#01 세라</a> · <a href="roa-vfx.html">#02 로아</a> · <a href="./">20인 설명집</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="engines/vfx-engine-v2.js?v=20261204d"></script>
+  <script src="engines/rize-v1-v4.js?v=20261204d"></script>
+  <script src="rize-vfx.js?v=20261204d"></script>
+</body>
+</html>
