@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>#01 세라 — 전용 도트 스킬 이펙트 시각화 &amp; 프롬프트</title>
+  <link rel="stylesheet" href="sera-vfx.css?v=20261203a" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <img class="header-avatar" src="img/full/sera.jpg" alt="세라" />
+        <div>
+          <div class="badge-row">
+            <span class="badge-gold">#01 세라 · SERA</span>
+            <span class="badge-blue">광휘(탱커) · 신화</span>
+            <span class="badge-soft">PIXEL VFX STUDIO</span>
+          </div>
+          <h1>빛의 성당 성직자 천사 — 전용 도트 스킬 이펙트</h1>
+          <p class="header-concept">금발 긴 생머리 · 황금 헤일로 · 반투명 베일 · 순백/금장/코발트 성의 · 흰 비둘기 · 초승달 푸른 보주 지팡이</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-back" href="./">📖 20인 설명집으로</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 인터랙티브 도트 이펙트 무대 -->
+    <section class="panel stage-panel">
+      <div class="panel-head">
+        <div>
+          <h2>✨ 실시간 도트 스킬 이펙트 시각화 무대</h2>
+          <p class="panel-sub">정수 픽셀 격자(Anti-Aliasing OFF · Bayer 디더링 소멸 · 10색 성광 팔레트)로 구현된 세라 전용 도트 VFX</p>
+        </div>
+        <div class="mode-pills">
+          <button id="mode-battle" class="pill active" type="button">⚔ 전장 합성 보기</button>
+          <button id="mode-solo" class="pill" type="button">🌑 도트 단독 보기</button>
+        </div>
+      </div>
+
+      <!-- 4종 스킬 시전 버튼 바 -->
+      <div class="skill-bar">
+        <button class="sk-btn active" data-skill="basic" type="button">
+          <span class="sk-tag basic">기본공격</span>
+          <b>보주의 성광탄</b>
+          <small>단일 100% + 자신 보호막 4%</small>
+        </button>
+        <button class="sk-btn" data-skill="skill1" type="button">
+          <span class="sk-tag s1">스킬 1</span>
+          <b>성역의 방패</b>
+          <small>아군 전체 보호막 6%</small>
+        </button>
+        <button class="sk-btn" data-skill="skill2" type="button">
+          <span class="sk-tag s2">스킬 2</span>
+          <b>심판의 빛</b>
+          <small>적 앞줄 130% + 도발(표식↑)</small>
+        </button>
+        <button class="sk-btn" data-skill="ult" type="button">
+          <span class="sk-tag ult">궁극기</span>
+          <b>대천사 강림</b>
+          <small>무적 + 전체 도발 + 받피감 -20%</small>
+        </button>
+      </div>
+
+      <!-- 무대 본체 -->
+      <div id="stage-frame" class="stage-frame battle-mode">
+        <!-- 전장 6vs6 카드 배경 (battle-mode일 때만 표시) -->
+        <div class="battle-bg" id="battle-bg">
+          <div class="side-label enemy-label">ENEMY FORMATION (앞줄 3 · 뒷줄 3)</div>
+          <div class="row enemy-back" id="enemy-back">
+            <div class="unit-slot enemy" data-slot="eb0"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb1"><span class="u-role">적 보스</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb2"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row enemy-front" id="enemy-front">
+            <div class="unit-slot enemy" data-slot="ef0"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy marked" data-slot="ef1"><span class="u-role">적 전열</span><span class="mark-pin">표식</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef2"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+
+          <div class="stage-divider"><span>VS</span></div>
+
+          <div class="row ally-front" id="ally-front">
+            <div class="unit-slot ally" data-slot="af0"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:82%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally sera-card" data-slot="sera">
+              <img src="img/sera.jpg" alt="세라" />
+              <span class="sera-name">세라</span>
+              <div class="u-hp"><i style="width:94%"></i><em class="u-sh" style="width:0%"></em></div>
+              <div class="u-tags"></div>
+            </div>
+            <div class="unit-slot ally" data-slot="af2"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:76%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row ally-back" id="ally-back">
+            <div class="unit-slot ally" data-slot="ab0"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:88%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab1"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:91%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab2"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:70%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+          </div>
+          <div class="side-label ally-label">ALLY FORMATION (세라 · 광휘 탱커)</div>
+        </div>
+
+        <!-- 저해상도 정수 픽셀 VFX 캔버스 (240x320 내부 해상도 → 픽셀 칼각 확대) -->
+        <canvas id="vfx-canvas" width="240" height="320"></canvas>
+        <div id="grid-overlay" class="grid-overlay hidden"></div>
+        <div id="stage-banner" class="stage-banner hidden"></div>
+        <div id="float-layer" class="float-layer"></div>
+      </div>
+
+      <!-- 제어 바 -->
+      <div class="control-bar">
+        <div class="ctrl-left">
+          <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
+          <button id="btn-showcase" class="btn-ghost" type="button">🎬 4종 연속 시연</button>
+          <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
+        </div>
+        <div class="ctrl-right">
+          <div class="speed-group" role="group" aria-label="재생 속도">
+            <button class="sp-btn" data-sp="0.5" type="button">0.5×</button>
+            <button class="sp-btn active" data-sp="1" type="button">1×</button>
+            <button class="sp-btn" data-sp="1.5" type="button">1.5×</button>
+          </div>
+          <button id="btn-grid" class="btn-ghost" type="button">▦ 픽셀 격자</button>
+        </div>
+      </div>
+
+      <!-- 선택된 스킬 스프라이트 시트 프레임 미리보기 -->
+      <div class="sheet-box">
+        <div class="sheet-head">
+          <div>
+            <strong id="sheet-title">스프라이트 시트 프레임 분해 — 기본공격 (6프레임)</strong>
+            <span id="sheet-meta" class="sheet-meta">64×64px · 10색 제한 · 1px 칼각</span>
+          </div>
+          <button id="btn-dl-sheet" class="btn-outline-sm" type="button">⬇ 스프라이트 시트 PNG 저장</button>
+        </div>
+        <div id="sheet-strip" class="sheet-strip"></div>
+        <div id="frame-caption" class="frame-caption"></div>
+      </div>
+    </section>
+
+    <!-- 2. 세라 전용 10색 성광 픽셀 팔레트 & 공통 규격 -->
+    <section class="panel spec-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎨 세라 전용 도트 팔레트 &amp; 제작 규격 (Style Lock)</h2>
+          <p class="panel-sub">모든 스킬에서 색·픽셀 크기가 통일되도록 10색 팔레트와 네거티브 프롬프트를 고정합니다. (클릭 시 HEX 복사)</p>
+        </div>
+      </div>
+
+      <div id="palette-grid" class="palette-grid"></div>
+
+      <div class="spec-cards">
+        <div class="spec-item"><span>캔버스 규격</span><b>기본 64×64 · 스킬 96×96 · 궁극기 128×128</b></div>
+        <div class="spec-item"><span>프레임 / 속도</span><b>가로 1줄 6~10프레임 · 12~15 FPS</b></div>
+        <div class="spec-item"><span>질감 규칙</span><b>1px 칼각 에지 · 안티앨리어싱 금지 · Bayer 디더링</b></div>
+        <div class="spec-item"><span>크로마키 배경</span><b>단색 먹남(#0A0D18) → 투명 추출</b></div>
+      </div>
+
+      <div class="neg-box">
+        <div class="prompt-head">
+          <span class="p-label neg">공통 네거티브 프롬프트 (Negative Prompt)</span>
+          <button id="btn-copy-neg" class="btn-copy" type="button">📋 복사</button>
+        </div>
+        <pre id="neg-text" class="prompt-code"></pre>
+      </div>
+    </section>
+
+    <!-- 3. 스킬별 도트 이펙트 프롬프트 카드 4종 -->
+    <section class="panel prompts-panel">
+      <div class="panel-head">
+        <div>
+          <h2>📜 스킬별 전용 도트 이펙트 제작 프롬프트 (4종)</h2>
+          <p class="panel-sub">ComfyUI · Midjourney · Nano Banana · Aseprite 레퍼런스 등에 바로 붙여 넣을 수 있는 영문/한글 프롬프트와 컷별 연출 가이드</p>
+        </div>
+      </div>
+
+      <div id="prompt-cards" class="prompt-cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    《잉크 택틱스: 소녀의 탑》 #01 세라 전용 도트 스킬 이펙트 스튜디오 · <a href="./">20인 캐릭터 설명집</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="sera-vfx.js?v=20261203a"></script>
+</body>
+</html>
