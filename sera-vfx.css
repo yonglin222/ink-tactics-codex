@@ -137,7 +137,7 @@ body {
 /* 버전 선택 바 */
 .version-bar {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin-bottom: 12px;
   padding: 10px;
@@ -145,8 +145,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 13px;
 }
-@media (min-width: 680px) {
-  .version-bar { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 760px) {
+  .version-bar { grid-template-columns: repeat(4, 1fr); }
 }
 .ver-btn {
   text-align: left;
@@ -178,6 +178,7 @@ body {
 }
 .ver-badge.v2 { background: #9bd4ff; color: #0a1428; }
 .ver-badge.v3 { background: linear-gradient(90deg, #ffe8a3, #6cc6ff); color: #0b1024; }
+.ver-badge.v4 { background: linear-gradient(90deg, #ffdf7a, #ff99c8); color: #160c1f; }
 .ver-btn b { font-size: 13px; color: #fffdf5; margin-top: 2px; }
 .ver-btn small { font-size: 11px; color: var(--dim); }
 

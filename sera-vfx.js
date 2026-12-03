@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.SERA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["v1", "v2", "v3", "v4"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,8 +20,8 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v1", // 기본값: v1 처음 버전!
-    skill: "basic",
+    version: "v4", // 최신 v4 (v1 기본/스킬 + 신규 천상의 성문 궁극기!)
+    skill: "ult",
     mode: "battle",
     speed: 1,
     loop: false,
@@ -226,14 +226,15 @@
 
       // 궁극기 버전별 피드백
       if (skillId === "ult") {
-        if (v.id === "v2") {
-          if (!ultStep1 && t >= 0.255) {
+        if (v.id === "v2" || v.id === "v4") {
+          const hitShift = v.id === "v4" ? -0.04 : 0;
+          if (!ultStep1 && t >= 0.24) {
             ultStep1 = true;
             triggerShake(true);
-            if (seraEl) { seraEl.classList.add("invul-glow"); setTag("sera", "무적 1턴", "invul"); addPop("sera", "대천사 강림 · 무적!", "gold"); }
+            if (seraEl) { seraEl.classList.add("invul-glow"); setTag("sera", "무적 1턴", "invul"); addPop("sera", v.id === "v4" ? "천상의 성문 · 무적!" : "대천사 강림 · 무적!", "gold"); }
           }
           v2EnemyHits.forEach((h) => {
-            if (!h.done && t >= h.at) {
+            if (!h.done && t >= h.at + hitShift) {
               h.done = true;
               const u = slotEl(h.id);
               if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
@@ -242,14 +243,14 @@
               addPop(h.id, "심판 · 도발!", "gold");
             }
           });
-          if (!ultStep2 && t >= 0.62) {
+          if (!ultStep2 && t >= (v.id === "v4" ? 0.58 : 0.62)) {
             ultStep2 = true;
             triggerShake(true);
             ["af0", "sera", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
               const u = slotEl(id);
               if (u) u.classList.add("shield-glow");
               setTag(id, "받피감-20%", "dr");
-              if (id !== "sera") addPop(id, "성역 받피감-20%", "buff");
+              if (id !== "sera") addPop(id, "성당 방벽 받피감-20%", "buff");
             });
           }
         } else if (v.id === "v3") {
@@ -593,7 +594,7 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
   $("btn-copy-neg").addEventListener("click", () => copyText(curVer().NEGATIVE_PROMPT, "공통 네거티브 프롬프트"));
 
-  // 초기 시작: v1 처음 버전 + 기본공격!
+  // 초기 시작: v4(v1 기본/스킬 + 신규 천상의 성문 궁극기) 바로 시연!
   syncVersionUI();
-  playSkill("basic", "v1");
+  playSkill("ult", "v4");
 })();
