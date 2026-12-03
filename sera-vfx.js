@@ -107,25 +107,27 @@
       enName: "Descent of the Archangel",
       effect: "자신 무적(1행동) + 적 전체 도발(45%) + 아군 전체 받피감 -20%(2라운드)",
       size: 128,
-      frames: 10,
-      duration: 2450,
-      intent: "세라의 모든 상징(황금 헤일로·성당 베일·순백 6익 대천사 날개·흰 비둘기·사파이어 보주 성광)을 집약한 시네마틱 궁극기. 이중 황금 헤일로와 대각선 성당 빛줄기 속에서 거대한 픽셀 대천사 6익이 활짝 펼쳐지며 무적·전체 도발·아군 성역 수호 파동을 전장에 내립니다.",
+      frames: 12,
+      duration: 3350,
+      intent: "4막 구성 시네마틱 도트 궁극기: ① 성당 먹남 암전·거대 장미창 회전·초승달 보주 빛 수축 → ② 2프레임 흑백 임팩트 후 하늘을 가르는 천상 기둥과 펄럭이는 대천사 6익·삼중 헤일로 강림 → ③ 적 전체 6칸 순차 심판 창 폭격(도발 각인) + 아군 전체 성당 요새 성역 파동(무적·받피감) → ④ 비둘기 8마리 비상 및 대량의 깃털·별빛 여운 소멸.",
       frameDescs: [
-        "F1: 먹남 성당 암전 + 상단 거대 이중 황금 헤일로 점등",
-        "F2: 스테인드글라스 대각선 성광 샤프트 5줄기 투하",
-        "F3: 순백·사파이어 대천사 6익 날개 실루엣 접힌 상태로 출현",
-        "F4: 6익 날개가 좌우로 힘차게 전개 시작 + 비둘기 비상",
-        "F5: 임팩트 프레임! 날개 완전 개방 + 중앙 순백 십자 섬광",
-        "F6: 최대 절정 — 웅장한 대천사 6익 + 성금·사파이어 스테인드 원진",
-        "F7: 날개짓 충격파 + 대량의 순백/성금 픽셀 깃털 회오리 확산",
-        "F8: 하단 전장 횡단 성금 수호 파동 링 (무적·받피감 시각화)",
-        "F9: 날개 실루엣이 Bayer 디더링으로 빛가루 승화 시작",
-        "F10: 깃털과 사파이어 별빛이 천천히 낙하하며 여운 종료",
+        "F1 [1막]: 먹남 성당 암전 + 시네마 레터박스 + 거대 스테인드글라스 장미창 점등",
+        "F2 [1막]: 초승달 푸른 보주 출현 & 32개 빛방울 중심으로 급속 수축",
+        "F3 [2막]: 2프레임 흑백 고대비 임팩트! 하늘을 가르는 순백 번개 십자 섬광",
+        "F4 [2막]: 초대형 천상 기둥 낙하 + 삼중 황금 헤일로 회전 전개",
+        "F5 [2막]: 대천사 6익 날개 좌우 끝까지 폭발 전개 + 성광 충격파 링",
+        "F6 [2막]: 6익 날갯짓 펄스 + 흰 비둘기 8마리 사방 비상 + 대각선 성광 샤프트",
+        "F7 [3막]: 적 6칸에 순차 낙하하는 심판의 빛창 연쇄 폭격 (전열 타격)",
+        "F8 [3막]: 후열 연쇄 심판 폭격 + 적 전체 황금 왕관 도발 인장 각인",
+        "F9 [3막]: 아군 6칸 성당 요새 성역 결계 전개 & 세라 무적 성배 오라 점등",
+        "F10 [4막]: 전장 전체 42장 순백·성금 픽셀 깃털 회오리 확산",
+        "F11 [4막]: 장미창과 대천사 6익이 Bayer 디더링으로 빛가루 승화",
+        "F12 [4막]: 레터박스 해제 + 성광 비와 반짝이는 십자 별빛 여운으로 마무리",
       ],
       promptEn:
-        "2D pixel art game ultimate skill VFX sprite sheet, 10 horizontal frames evenly spaced, 128x128 pixels per frame, 'Descent of the Archangel' grand divine magic animation, giant double cathedral gold halo (#E8C468, #FFF0B8) opening at top, majestic symmetrical six pixel-art angel wings silhouette unfolding wide in pure white (#FFFDF5) and pearl (#F2D5E8) with glowing celestial cyan (#C4F0FF) and sapphire blue (#5DA9FF) feather edges, diagonal cathedral stained-glass light shafts descending, tiny white pixel doves and swirling burst of white and gold feathers, sweeping golden sanctuary shockwave ring at the bottom, masterpiece 2D pixel RPG ultimate VFX, strict 10-color palette with deep ink navy shadows (#0F1630), Bayer dithering dissolve, sharp 1-pixel edges, no anti-aliasing, solid dark navy background (#0A0D18), VFX only, no character",
+        "2D pixel art game ultimate skill VFX sprite sheet, 12 horizontal frames evenly spaced, 128x128 pixels per frame, 'Descent of the Archangel' 4-act cinematic divine magic animation: Act 1 giant rotating gothic stained-glass rose window in cobalt (#2B62CC) and cathedral gold (#E8C468) with converging sapphire orb singularity; Act 2 high-contrast 2-frame pure white & midnight ink (#0F1630) impact flash, colossal descending heaven beam, triple rotating golden halos (#FFF0B8), massive symmetrical six pixel-art angel wings unfolding edge-to-edge in pure white (#FFFDF5) and pearl (#F2D5E8) with glowing cyan (#C4F0FF) and sapphire (#5DA9FF) feather rims; Act 3 cascading vertical holy judgment spears raining down with golden taunt seals and sweeping hexagonal sanctuary fortress dome below; Act 4 flock of tiny white pixel doves and swirling blizzard of 40+ white and gold feathers dissolving via Bayer ordered dithering, masterpiece Octopath Traveler / MapleStory 2D pixel RPG ultimate VFX, strict 10-color palette, sharp 1-pixel edges, no anti-aliasing, solid dark navy background (#0A0D18), VFX only, no character",
       promptKo:
-        "2D 픽셀 아트 게임 궁극기 VFX 스프라이트 시트, 가로 10프레임(128×128px), 궁극기 '대천사 강림' 초대형 신성 연출, 상단 거대 이중 황금 헤일로(#E8C468·#FFF0B8) 점등, 대칭형 대천사 6익 날개 실루엣(순백 #FFFDF5·비둘기 펄 #F2D5E8 코어, 하늘빛 #C4F0FF·사파이어 #5DA9FF 깃털 외곽)이 좌우로 웅장하게 활짝 펼쳐짐, 대각선 성당 스테인드글라스 성광 샤프트, 흰 비둘기 무리와 대량의 순백·성금 깃털 회오리, 하단 성금 수호 파동, 먹남 그림자(#0F1630) 고대비, Bayer 디더링 승화, 10색 제한, 1px 칼각, 단색 배경(#0A0D18), 이펙트만",
+        "2D 픽셀 아트 게임 궁극기 VFX 스프라이트 시트, 가로 12프레임(128×128px), 4막 시네마틱 '대천사 강림': [1막] 코발트(#2B62CC)·성금(#E8C468) 거대 고딕 성당 장미창 회전 + 초승달 사파이어 보주 빛 급속 수축 → [2막] 2프레임 흑백 고대비 임팩트 플래시, 하늘을 가르는 초대형 천상 기둥, 삼중 황금 헤일로(#FFF0B8), 좌우 끝까지 폭발 전개되는 대천사 6익 날개(순백 #FFFDF5·펄 #F2D5E8 코어, 하늘빛 #C4F0FF·사파이어 #5DA9FF 외곽) → [3막] 연쇄 낙하하는 심판의 빛창과 도발 인장 + 하단 성당 요새 성역 돔 → [4막] 흰 비둘기 무리와 40장 이상의 순백·성금 깃털 회오리 Bayer 디더링 승화, 옥토패스/메이플 최상위급 도트 궁극기, 10색 제한, 1px 칼각, 단색 배경(#0A0D18), 이펙트만",
     },
   };
 
@@ -650,128 +652,266 @@
     });
   }
 
-  // ── [4] 궁극기: 「대천사 강림」 6익 날개 + 이중 헤일로 + 성당 빛줄기 + 전체 성역 파동
+  // ── [4] 궁극기: 「대천사 강림」 4막 시네마틱 연출 (장미창·보주 수축 → 흑백 임팩트·6익 강림 → 적 6칸 심판 폭격 & 아군 성역 요새 → 깃털 비)
+  function drawRoseWindow(p, cx, cy, r, rot, alpha) {
+    if (r < 4 || alpha <= 0) return;
+    // 외곽 성당 고딕 링 (코발트 + 성금)
+    p.ellipseRing(cx, cy, r, r, C.cobalt, alpha * 0.85, 2);
+    p.ellipseRing(cx, cy, r * 0.91, r * 0.91, C.gold, alpha * 0.9, 1.5);
+    p.ellipseRing(cx, cy, r * 0.62, r * 0.62, C.blue, alpha * 0.75, 1.2);
+    p.ellipseRing(cx, cy, r * 0.34, r * 0.34, C.goldHi, alpha * 0.9);
+    // 12방향 스테인드글라스 꽃잎 & 기하학 살
+    for (let i = 0; i < 12; i++) {
+      const a = rot + (i / 12) * Math.PI * 2;
+      const aNext = rot + ((i + 1) / 12) * Math.PI * 2;
+      const x1 = cx + Math.cos(a) * r * 0.34;
+      const y1 = cy + Math.sin(a) * r * 0.34;
+      const x2 = cx + Math.cos(a) * r * 0.91;
+      const y2 = cy + Math.sin(a) * r * 0.91;
+      p.line(x1, y1, x2, y2, i % 2 ? C.blue : C.gold, alpha * 0.8);
+      // 외곽 아치 꽃잎 연결
+      const xm = cx + Math.cos((a + aNext) / 2) * r * 0.78;
+      const ym = cy + Math.sin((a + aNext) / 2) * r * 0.78;
+      p.circle(xm, ym, Math.max(1.5, r * 0.08), i % 3 === 0 ? C.gold : C.cobalt, alpha * 0.65);
+      p.px(xm, ym, i % 2 ? C.cyan : C.goldHi, alpha);
+    }
+  }
+
   function renderUlt(p, W, H, t, opts = {}) {
     const solo = !!opts.soloSprite;
     const cx = W * 0.5;
-    const wingY = solo ? H * 0.48 : H * 0.42;
-    const haloY = solo ? H * 0.17 : H * 0.14;
-    const sc = solo ? W / 128 : W / 160;
-    const fade = t < 0.78 ? 1 : 1 - (t - 0.78) / 0.22;
+    const wingBaseY = solo ? H * 0.46 : H * 0.40;
+    const haloY = solo ? H * 0.14 : H * 0.13;
+    const sc = solo ? W / 128 : W / 150;
+    const fade = t < 0.82 ? 1 : 1 - (t - 0.82) / 0.18;
 
-    // 1. 먹남 성당 밤하늘 암전 커튼 (Bayer 디더링)
-    const veilAlpha = (t < 0.15 ? t / 0.15 : fade) * (solo ? 0.3 : 0.62);
+    // 0. 먹남 성당 암전 + 시네마 레터박스 (상하 금선 띠)
+    const veilAlpha = (t < 0.10 ? t / 0.10 : fade) * (solo ? 0.35 : 0.74);
     p.rect(0, 0, W, H, C.ink, veilAlpha);
 
-    // 2. 대각선 스테인드글라스 성광 샤프트 5줄기 (0.08 ~ 0.94)
-    if (t >= 0.08) {
-      const rk = easeOut(clamp01((t - 0.08) / 0.26));
-      const shafts = [-0.62, -0.32, 0, 0.32, 0.62];
+    // ── ACT 1 (0.00 ~ 0.26): 거대 성당 장미창 회전 + 초승달 보주 빛 수축
+    const roseIn = easeOut(clamp01(t / 0.20));
+    const roseR = (solo ? W * 0.44 : W * 0.46) * (0.45 + roseIn * 0.55);
+    const roseAlpha = (t < 0.25 ? 0.75 : 0.65) * fade;
+    drawRoseWindow(p, cx, wingBaseY, roseR, t * 1.15, roseAlpha);
+
+    if (t < 0.26) {
+      const k = clamp01(t / 0.25);
+      // 초승달 보주가 중앙에서 빛을 격렬히 빨아들임
+      p.crescentOrb(cx, wingBaseY, 1);
+      const orbR = (1 - easeInOut(k)) * (solo ? 44 : 76) + 3;
+      p.ellipseRing(cx, wingBaseY, orbR, orbR, C.blue, 0.9);
+      p.ellipseRing(cx, wingBaseY, orbR * 0.65, orbR * 0.65, C.gold, 0.95);
+
+      // 32개 빛방울 중심으로 급속 수축 (에너지 응집!)
+      const moteCount = solo ? 20 : 32;
+      for (let i = 0; i < moteCount; i++) {
+        const ang = (i / moteCount) * Math.PI * 2 + k * 2.8;
+        const dist = (1 - easeInOut(k)) * (solo ? 54 : 96) * (0.5 + (i % 3) * 0.28);
+        const mx = cx + Math.cos(ang) * dist;
+        const my = wingBaseY + Math.sin(ang) * dist;
+        const tail = dist + (solo ? 5 : 9);
+        p.line(cx + Math.cos(ang) * tail, wingBaseY + Math.sin(ang) * tail, mx, my, i % 2 ? C.cyan : C.goldHi, 0.95);
+        p.px(mx, my, C.white, 1);
+      }
+
+      // 0.19~0.25: 터지기 직전 십자 광채 "탁!"
+      if (k > 0.72) {
+        const gk = (k - 0.72) / 0.28;
+        p.circle(cx, wingBaseY, (solo ? 4 : 7) + gk * 6, C.white, 1);
+        p.star4(cx, wingBaseY, (solo ? 14 : 26) + gk * (solo ? 26 : 48), C.goldHi, C.white, 1);
+      }
+    }
+
+    // ── ACT 2-A (0.25 ~ 0.295): 2프레임 사쿠가 흑백 고대비 임팩트 플래시!
+    if (t >= 0.25 && t < 0.295) {
+      const flashWhite = t < 0.272;
+      p.rect(0, 0, W, H, flashWhite ? C.ink : C.navy, 0.96);
+      // 하늘을 가르는 수직 순백 천상 기둥 + 대각 성광 번개 균열
+      const bw = solo ? 30 : 54;
+      p.rect(cx - bw / 2, 0, bw, H, C.white, 1);
+      p.star4(cx, wingBaseY, solo ? 62 : 118, C.white, C.white, 1);
+      p.line(0, H * 0.18, W, H * 0.68, C.cyan, 1, 2);
+      p.line(W, H * 0.18, 0, H * 0.68, C.goldHi, 1, 2);
+      p.archangelWings(cx, wingBaseY, sc * (solo ? 1.05 : 1.55), 0.75, 1);
+    }
+
+    // ── ACT 2-B (0.285 ~ 1.0): 대각선 성광 샤프트 + 중앙 천상 기둥 + 삼중 헤일로 + 펄럭이는 대천사 6익!
+    if (t >= 0.285) {
+      const ak = clamp01((t - 0.285) / 0.26);
+      const wingDropY = wingBaseY - (1 - easeOut(ak)) * (solo ? 18 : 34);
+      // 날개가 웅장하게 펄럭이는 동적 호흡 모션
+      const flapPulse = Math.sin((t - 0.30) * 16) * 0.10;
+      const wingOpen = Math.min(1.12, easeOut(ak) * 1.08 + (ak >= 0.8 ? flapPulse : 0));
+
+      // 대각선 스테인드글라스 성광 샤프트 7줄기
+      const shafts = [-0.75, -0.48, -0.24, 0, 0.24, 0.48, 0.75];
       shafts.forEach((s, i) => {
-        const topX = cx + s * W * 0.35;
-        const botX = cx + s * W * 0.95;
-        const curH = H * rk;
-        const w = (i === 2 ? 12 : 7) * sc;
-        const col = i % 2 === 0 ? C.blue : C.gold;
-        for (let y = 0; y < curH; y += 2) {
+        const topX = cx + s * W * 0.30;
+        const botX = cx + s * W * 1.02;
+        const w = (i === 3 ? 16 : i % 2 ? 9 : 6) * sc;
+        const col = i === 3 ? C.cyan : i % 2 === 0 ? C.blue : C.gold;
+        for (let y = 0; y < H; y += 2) {
           const f = y / H;
           const x = topX + (botX - topX) * f;
-          p.rect(x - w / 2, y, w, 2, col, (0.24 - f * 0.12) * fade);
-          if (i === 2) p.rect(x - w * 0.2, y, Math.max(1, w * 0.4), 2, C.white, 0.32 * fade);
+          p.rect(x - w / 2, y, w, 2, col, (0.28 - f * 0.14) * fade);
+          if (i === 3) p.rect(x - w * 0.22, y, Math.max(2, w * 0.44), 2, C.white, 0.42 * fade);
+        }
+      });
+
+      // 중앙 초대형 천상 강림 기둥 (초반 폭발 → 서서히 가늘어짐)
+      const beamShrink = t < 0.56 ? 1 : Math.max(0.15, 1 - (t - 0.56) * 2.2);
+      const beamW = (solo ? 26 : 44) * beamShrink;
+      p.rect(cx - beamW * 0.55, 0, beamW * 1.1, H * 0.82, C.blue, 0.55 * fade);
+      p.rect(cx - beamW * 0.30, 0, beamW * 0.60, H * 0.82, C.cyan, 0.8 * fade);
+      p.rect(cx - beamW * 0.14, 0, Math.max(2, beamW * 0.28), H * 0.82, C.white, 0.95 * fade);
+
+      // 상단 삼중 회전 황금 세라핌 헤일로
+      const hR1 = (solo ? 40 : 68) * easeOut(clamp01((t - 0.285) / 0.16));
+      p.ellipseRing(cx, haloY, hR1, hR1 * 0.27, C.gold, fade, 2);
+      p.ellipseRing(cx, haloY, hR1 * 0.82, hR1 * 0.22, C.goldHi, fade, 1.5);
+      p.ellipseRing(cx, haloY, hR1 * 0.54, hR1 * 0.18, C.white, fade);
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2 + t * 3.0;
+        const ox = cx + Math.cos(a) * hR1;
+        const oy = haloY + Math.sin(a) * hR1 * 0.27;
+        p.star4(ox, oy, i % 2 ? (solo ? 4 : 6) : (solo ? 2.5 : 3.5), C.goldHi, C.white, fade);
+      }
+
+      // 날개 폭발 전개 시 2연속 원형 성광 충격파 링 (0.30 ~ 0.68)
+      [0.29, 0.42].forEach((tStart, idx) => {
+        if (t >= tStart && t < tStart + 0.32) {
+          const sk = (t - tStart) / 0.32;
+          const sr = easeOut(sk) * W * (idx === 0 ? 0.62 : 0.52);
+          const sa = (1 - sk) * fade;
+          p.ellipseRing(cx, wingDropY, sr, sr * 0.72, idx === 0 ? C.white : C.goldHi, sa, 2);
+          p.ellipseRing(cx, wingDropY, sr * 0.88, sr * 0.62, C.cyan, sa * 0.9);
+        }
+      });
+
+      // 거대 대천사 6익 날개 (화면 좌우 끝까지 웅장하게!)
+      p.archangelWings(cx, wingDropY, sc * (solo ? 1.06 : 1.62), wingOpen, fade);
+      // 중앙 성광 보주 코어
+      p.circle(cx, wingDropY, (solo ? 5 : 8) * (0.85 + Math.sin(t * 20) * 0.15), C.cyan, fade);
+      p.star4(cx, wingDropY, (solo ? 22 : 38) * (0.8 + Math.sin(t * 14) * 0.2), C.goldHi, C.white, fade);
+    }
+
+    // ── ACT 3-A (0.50 ~ 0.86): 적 6칸 순차 심판의 빛창 연쇄 폭격 + 도발 왕관 각인!
+    if (t >= 0.50) {
+      const targets = solo
+        ? [
+            { x: W * 0.24, y: H * 0.72, st: 0.50 },
+            { x: W * 0.50, y: H * 0.76, st: 0.54 },
+            { x: W * 0.76, y: H * 0.72, st: 0.58 },
+          ]
+        : [
+            { x: W * 0.50, y: H * 0.35, st: 0.50 }, // ef1 (표식 중앙)
+            { x: W * 0.21, y: H * 0.35, st: 0.54 }, // ef0
+            { x: W * 0.79, y: H * 0.35, st: 0.58 }, // ef2
+            { x: W * 0.50, y: H * 0.16, st: 0.62 }, // eb1 (보스)
+            { x: W * 0.21, y: H * 0.16, st: 0.65 }, // eb0
+            { x: W * 0.79, y: H * 0.16, st: 0.68 }, // eb2
+          ];
+
+      targets.forEach((tg) => {
+        if (t < tg.st) return;
+        const bk = clamp01((t - tg.st) / 0.26);
+        const bFade = bk < 0.6 ? 1 : 1 - (bk - 0.6) / 0.4;
+        const beamH = solo ? H * 0.62 : tg.y + 8;
+
+        // 빛창 수직 강타
+        if (bk < 0.75) {
+          const bw = (solo ? 8 : 13) * (bk < 0.2 ? 1.3 : Math.max(0.15, 1 - bk));
+          p.rect(tg.x - bw * 0.5, tg.y - beamH, bw, beamH, C.blue, 0.85 * bFade);
+          p.rect(tg.x - bw * 0.24, tg.y - beamH, Math.max(2, bw * 0.48), beamH, C.white, bFade);
+        }
+        // 착탄 폭발 다이아 & 스파크
+        const er = (0.2 + easeOut(bk) * 0.85) * (solo ? 16 : 22);
+        p.diamond(tg.x, tg.y, er, C.goldHi, bFade);
+        p.ellipseRing(tg.x, tg.y, er, er * 0.36, C.cyan, bFade);
+        p.star4(tg.x, tg.y, er * 0.75 * (1 - bk * 0.4), C.goldHi, C.white, bFade);
+
+        // 착탄 이후 남는 황금 도발 헤일로 인장 (지속!)
+        if (bk >= 0.18) {
+          p.ellipseRing(tg.x, tg.y - (solo ? 10 : 12), solo ? 9 : 13, solo ? 3 : 4.5, C.gold, fade, 1.5);
+          p.star4(tg.x, tg.y - (solo ? 10 : 12), solo ? 3 : 4.5, C.goldHi, C.white, fade);
         }
       });
     }
 
-    // 3. 상단 거대 이중 황금 헤일로 (0 ~ 0.98)
-    const hk = easeOut(clamp01(t / 0.22));
-    const hR1 = (solo ? 34 : 56) * hk;
-    const hR2 = hR1 * 0.68;
-    p.ellipseRing(cx, haloY, hR1, hR1 * 0.28, C.gold, fade, 2);
-    p.ellipseRing(cx, haloY, hR1 * 0.92, hR1 * 0.24, C.goldHi, fade);
-    p.ellipseRing(cx, haloY, hR2, hR2 * 0.26, C.white, fade);
-    // 헤일로 8방향 성광 톱니
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + t * 2.2;
-      const ox = cx + Math.cos(a) * hR1;
-      const oy = haloY + Math.sin(a) * hR1 * 0.28;
-      p.star4(ox, oy, (solo ? 3 : 4.5), C.goldHi, C.white, fade);
-    }
+    // ── ACT 3-B (0.58 ~ 0.96): 아군 전체 성당 요새 성역 파동 + 세라 무적 성배 이중 결계
+    if (t >= 0.58) {
+      const wk = clamp01((t - 0.58) / 0.38);
+      const baseY = solo ? H * 0.86 : H * 0.84;
+      const waveR = easeOut(wk) * (solo ? W * 0.48 : W * 0.56);
 
-    // 4. 거대 성당 스테인드글라스 배후 원진 (0.34 ~ 0.92)
-    if (t >= 0.34) {
-      const ck = easeOut(clamp01((t - 0.34) / 0.24));
-      const cr = (solo ? 36 : 62) * ck;
-      p.ellipseRing(cx, wingY, cr, cr, C.cobalt, 0.7 * fade, 1.5);
-      p.ellipseRing(cx, wingY, cr * 0.82, cr * 0.82, C.gold, 0.85 * fade);
-      p.diamond(cx, wingY, cr * 0.82, C.goldHi, 0.7 * fade);
-      p.hexRing(cx, wingY, cr * 0.62, cr * 0.62, C.cyan, 0.75 * fade);
-    }
+      // 전장 횡단 3겹 성역 수호 파동
+      p.ellipseRing(cx, baseY, waveR, waveR * 0.26, C.gold, fade, 2);
+      p.ellipseRing(cx, baseY, waveR * 0.82, waveR * 0.21, C.blue, fade, 1.5);
+      p.ellipseRing(cx, baseY, waveR * 0.62, waveR * 0.16, C.white, fade * 0.95);
 
-    // 5. 대천사 6익 픽셀 날개 웅장 전개! (0.18 ~ 0.98)
-    if (t >= 0.18) {
-      const open = easeOut(clamp01((t - 0.18) / 0.30));
-      // 2프레임 임팩트 화이트 플래시 (날개 완전 전개 순간: 0.46 ~ 0.52)
-      const isImpact = t >= 0.46 && t <= 0.52;
-      if (isImpact) {
-        p.rect(0, 0, W, H, C.white, 0.55);
-        p.star4(cx, wingY, solo ? 54 : 92, C.white, C.white, 1);
-      }
-      p.archangelWings(cx, wingY, sc * (solo ? 0.95 : 1.38), open, fade);
-      // 중앙 성광 보주 십자
-      p.star4(cx, wingY, (solo ? 18 : 30) * (0.5 + open * 0.6), C.cyan, C.white, fade);
-    }
-
-    // 6. 전장 횡단 성금 수호 파동 & 적 도발 인장 (0.48 ~ 0.98)
-    if (t >= 0.48) {
-      const wk = clamp01((t - 0.48) / 0.50);
-      const waveY = solo ? H * 0.82 : H * 0.74;
-      const waveR = easeOut(wk) * (solo ? W * 0.48 : W * 0.58);
-      p.ellipseRing(cx, waveY, waveR, waveR * 0.28, C.gold, fade, 2);
-      p.ellipseRing(cx, waveY, waveR * 0.82, waveR * 0.22, C.cyan, fade);
-      p.ellipseRing(cx, waveY, waveR * 0.62, waveR * 0.16, C.white, fade * 0.9);
-
-      // 전장 모드일 때: 적 전체 상공에 작은 도발 헤일로 & 세라 무적 금빛 링
+      // 아군 진형을 감싸며 솟구치는 성당 요새 빛벽
       if (!solo) {
-        const enemyXs = [W * 0.21, W * 0.50, W * 0.79];
-        const enemyYs = [H * 0.16, H * 0.35];
-        enemyYs.forEach((ey) => {
-          enemyXs.forEach((ex) => {
-            p.ellipseRing(ex, ey - 10, 11, 4, C.gold, fade);
-            p.star4(ex, ey - 10, 4, C.goldHi, C.white, fade);
-          });
+        const fortH = easeOut(clamp01(wk * 1.4)) * 78;
+        const fortW = W * 0.46;
+        p.rect(cx - fortW, baseY - fortH, fortW * 2, fortH, C.blue, 0.18 * fade);
+        p.line(cx - fortW, baseY - fortH, cx + fortW, baseY - fortH, C.goldHi, 0.9 * fade, 2);
+        // 상승하는 성금 십자 룬 6개
+        [-0.36, -0.22, -0.08, 0.08, 0.22, 0.36].forEach((f, idx) => {
+          const rx = cx + f * W;
+          const ry = baseY - ((wk * 1.2 + idx * 0.14) % 1) * fortH;
+          p.star4(rx, ry, 4.5, C.goldHi, C.white, fade);
         });
-        // 세라 무적 이중 수호 육각 결계
-        p.hexRing(cx, H * 0.68, 28, 30, C.goldHi, fade);
-        p.hexRing(cx, H * 0.68, 24, 26, C.white, fade);
+        // 세라 카드 무적 삼중 방패 결계
+        const sy = H * 0.68;
+        p.hexRing(cx, sy, 31, 33, C.gold, fade);
+        p.hexRing(cx, sy, 27, 29, C.goldHi, fade);
+        p.hexRing(cx, sy, 23, 25, C.white, fade);
+        p.ellipseRing(cx, sy - 26, 18, 5, C.goldHi, fade, 1.5);
       }
     }
 
-    // 7. 흰 비둘기 무리 + 대량의 순백·성금 픽셀 깃털 회오리 (0.28 ~ 1.0)
-    if (t >= 0.28) {
-      const fk = clamp01((t - 0.28) / 0.72);
-      const flap = Math.floor(t * 16);
-      // 비둘기 4마리 대칭 비상
+    // ── ACT 2~4 (0.30 ~ 1.0): 흰 비둘기 8마리 비상 + 42장 순백/성금 픽셀 깃털 눈보라!
+    if (t >= 0.30) {
+      const fk = clamp01((t - 0.30) / 0.70);
+      const flap = Math.floor(t * 18);
       const doves = [
-        { sx: cx - 10, sy: wingY, dx: -W * 0.46, dy: -H * 0.32, flip: true },
-        { sx: cx + 10, sy: wingY, dx:  W * 0.46, dy: -H * 0.32, flip: false },
-        { sx: cx - 8,  sy: wingY + 12, dx: -W * 0.42, dy: H * 0.20, flip: true },
-        { sx: cx + 8,  sy: wingY + 12, dx:  W * 0.42, dy: H * 0.20, flip: false },
+        { sx: cx - 10, sy: wingBaseY - 6,  dx: -W * 0.48, dy: -H * 0.36, flip: true,  d: 0.00 },
+        { sx: cx + 10, sy: wingBaseY - 6,  dx:  W * 0.48, dy: -H * 0.36, flip: false, d: 0.00 },
+        { sx: cx - 14, sy: wingBaseY + 4,  dx: -W * 0.50, dy: -H * 0.12, flip: true,  d: 0.06 },
+        { sx: cx + 14, sy: wingBaseY + 4,  dx:  W * 0.50, dy: -H * 0.12, flip: false, d: 0.06 },
+        { sx: cx - 8,  sy: wingBaseY + 14, dx: -W * 0.46, dy:  H * 0.22, flip: true,  d: 0.12 },
+        { sx: cx + 8,  sy: wingBaseY + 14, dx:  W * 0.46, dy:  H * 0.22, flip: false, d: 0.12 },
+        { sx: cx - 6,  sy: wingBaseY - 14, dx: -W * 0.32, dy: -H * 0.42, flip: true,  d: 0.18 },
+        { sx: cx + 6,  sy: wingBaseY - 14, dx:  W * 0.32, dy: -H * 0.42, flip: false, d: 0.18 },
       ];
       doves.forEach((d, i) => {
-        const dk = easeOut(clamp01(fk * 1.15 - i * 0.06));
+        if (solo && i >= 4) return;
+        const dk = easeOut(clamp01((fk - d.d) * 1.3));
         if (dk > 0) p.dove(d.sx + d.dx * dk, d.sy + d.dy * dk, flap + i, fade, d.flip);
       });
 
-      // 픽셀 깃털 24장 회오리 확산
-      const count = solo ? 16 : 24;
+      const count = solo ? 26 : 42;
       for (let i = 0; i < count; i++) {
-        const ang = (i / count) * Math.PI * 2 + fk * 1.1;
-        const rad = (0.12 + easeOut(fk) * (0.45 + (i % 4) * 0.16)) * W * 0.56;
+        const ang = (i / count) * Math.PI * 2 + fk * 1.35 + (i % 3) * 0.2;
+        const rad = (0.08 + easeOut(fk) * (0.48 + (i % 5) * 0.15)) * W * 0.62;
         const fx = cx + Math.cos(ang) * rad;
-        const fy = wingY + Math.sin(ang) * rad * 0.72 + fk * fk * (solo ? 14 : 26);
+        const fy = wingBaseY + Math.sin(ang) * rad * 0.78 + fk * fk * (solo ? 18 : 34);
         const colA = i % 3 === 0 ? C.goldHi : C.white;
         const colB = i % 2 === 0 ? C.cyan : C.pearl;
-        p.feather(fx, fy, ang + fk * 2.4, solo ? 5 : 7, colA, colB, fade);
+        p.feather(fx, fy, ang + fk * 2.8, solo ? 5 : 7, colA, colB, fade);
+      }
+    }
+
+    // 시네마 레터박스 (상하단 검정 + 황금 1px 라인, 1막 진입 → 4막 퇴장)
+    if (!solo) {
+      const barRatio = t < 0.10 ? easeOut(t / 0.10) : t > 0.84 ? 1 - easeInOut((t - 0.84) / 0.16) : 1;
+      const barH = Math.floor(14 * barRatio);
+      if (barH > 0) {
+        p.rect(0, 0, W, barH, "#060812", 1);
+        p.rect(0, H - barH, W, barH, "#060812", 1);
+        p.rect(0, barH, W, 1, C.gold, 0.9);
+        p.rect(0, H - barH - 1, W, 1, C.gold, 0.9);
       }
     }
   }
@@ -907,6 +1047,16 @@
     const dur = sk.duration / state.speed;
     let triggeredMid = false;
     let triggeredLate = false;
+    const ultEnemyHits = [
+      { id: "ef1", at: 0.50, done: false },
+      { id: "ef0", at: 0.54, done: false },
+      { id: "ef2", at: 0.58, done: false },
+      { id: "eb1", at: 0.62, done: false },
+      { id: "eb0", at: 0.65, done: false },
+      { id: "eb2", at: 0.68, done: false },
+    ];
+    let ultShake1 = false;
+    let ultAllyWave = false;
     state.playing = true;
 
     function loop(now) {
@@ -915,8 +1065,41 @@
       const painter = createPainter(ctx, canvas.width, canvas.height);
       RENDERERS[skillId](painter, canvas.width, canvas.height, t, { soloSprite: false });
 
-      // 타이밍별 전장 카드 상태 연동
-      if (!triggeredMid && t >= 0.45) {
+      // 궁극기 4막 다단 리듬 피드백 (임팩트 → 6연쇄 심판 폭격 → 아군 성역 요새)
+      if (skillId === "ult") {
+        if (!ultShake1 && t >= 0.255) {
+          ultShake1 = true;
+          triggerShake(true);
+          if (seraEl) {
+            seraEl.classList.add("invul-glow");
+            setTag("sera", "무적 1턴", "invul");
+            addPop("sera", "대천사 강림 · 무적!", "gold");
+          }
+        }
+        ultEnemyHits.forEach((h) => {
+          if (!h.done && t >= h.at) {
+            h.done = true;
+            const u = slotEl(h.id);
+            if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
+            triggerShake(false);
+            setTag(h.id, "도발", "taunt");
+            addPop(h.id, "심판 · 도발!", "gold");
+          }
+        });
+        if (!ultAllyWave && t >= 0.62) {
+          ultAllyWave = true;
+          triggerShake(true);
+          ["af0", "sera", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
+            const u = slotEl(id);
+            if (u) u.classList.add("shield-glow");
+            setTag(id, "받피감-20%", "dr");
+            if (id !== "sera") addPop(id, "성역 받피감-20%", "buff");
+          });
+        }
+      }
+
+      // 기본/스킬1/스킬2 타이밍별 전장 카드 상태 연동
+      if (skillId !== "ult" && !triggeredMid && t >= 0.45) {
         triggeredMid = true;
         if (skillId === "basic") {
           const ef1 = slotEl("ef1");
@@ -941,22 +1124,6 @@
             addPop(id, id === "ef1" ? "-2,180" : "-1,860", id === "ef1" ? "crit" : "atk");
             setTag(id, "도발", "taunt");
             if (id === "ef1") addPop(id, "표식 도발+20%p!", "gold", 16);
-          });
-        } else if (skillId === "ult") {
-          triggerShake(true);
-          if (seraEl) {
-            seraEl.classList.add("invul-glow");
-            setTag("sera", "무적 1턴", "invul");
-            addPop("sera", "무적 강림!", "gold");
-          }
-          ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"].forEach((id) => {
-            setTag(id, "도발", "taunt");
-            addPop(id, "도발!", "gold");
-          });
-          ["af0", "sera", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
-            const u = slotEl(id);
-            if (u) u.classList.add("shield-glow");
-            setTag(id, "받피감-20%", "dr");
           });
         }
       }
