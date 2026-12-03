@@ -145,11 +145,11 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 13px;
 }
-@media (min-width: 720px) {
+@media (min-width: 640px) {
   .version-bar { grid-template-columns: repeat(3, 1fr); }
 }
-@media (min-width: 1000px) {
-  .version-bar { grid-template-columns: repeat(6, 1fr); }
+@media (min-width: 920px) {
+  .version-bar { grid-template-columns: repeat(5, 1fr); }
 }
 .ver-btn {
   text-align: left;
@@ -184,6 +184,10 @@ body {
 .ver-badge.v4 { background: linear-gradient(90deg, #ffdf7a, #ff99c8); color: #160c1f; }
 .ver-badge.v5 { background: linear-gradient(90deg, #7cf5ff, #ffe47a); color: #0a1224; }
 .ver-badge.v6 { background: linear-gradient(90deg, #ffe8a3, #5da9ff); color: #081228; }
+.ver-badge.v7 { background: linear-gradient(90deg, #ffe680, #ffae66); color: #1a0f04; }
+.ver-badge.v8 { background: linear-gradient(90deg, #72b6ff, #ffe8a3); color: #061024; }
+.ver-badge.v9 { background: linear-gradient(90deg, #a6f2ff, #c9a6ff); color: #0b1124; }
+.ver-badge.v10 { background: linear-gradient(90deg, #fffdf5, #84c9ff); color: #091326; }
 .ver-btn b { font-size: 13px; color: #fffdf5; margin-top: 2px; }
 .ver-btn small { font-size: 11px; color: var(--dim); }
 
@@ -703,6 +707,17 @@ body {
   cursor: pointer;
 }
 .btn-ghost.active, .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-new4 {
+  background: linear-gradient(135deg, rgba(232, 196, 104, 0.2), rgba(93, 169, 255, 0.22));
+  border-color: rgba(232, 196, 104, 0.55);
+  color: #fff3c9;
+  font-weight: 800;
+}
+.btn-new4:hover {
+  border-color: #fff0b8;
+  color: #fffdf5;
+  filter: brightness(1.12);
+}
 .speed-group {
   display: inline-flex;
   background: rgba(255,255,255,0.05);

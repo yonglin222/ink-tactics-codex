@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>#01 세라 — 전용 도트 스킬 이펙트 시각화 &amp; 프롬프트</title>
-  <link rel="stylesheet" href="sera-vfx.css?v=20261203h" />
+  <link rel="stylesheet" href="sera-vfx.css?v=20261203i" />
 </head>
 <body>
   <header class="top-header">
@@ -41,7 +41,7 @@
         </div>
       </div>
 
-      <!-- 버전 선택 바 (v1 ~ v6 백지 신작) -->
+      <!-- 버전 선택 바 (v1 ~ v10 백지 신작 4종) -->
       <div class="version-bar" id="version-bar" role="tablist" aria-label="이펙트 버전 선택">
         <button class="ver-btn" data-ver="v1" type="button">
           <span class="ver-badge">기본</span>
@@ -68,10 +68,30 @@
           <b>v5 · 천구의 &amp; 성종</b>
           <small>3축 천구의·타종·사슬</small>
         </button>
-        <button class="ver-btn active" data-ver="v6" type="button">
-          <span class="ver-badge v6">NEW 백지 v6</span>
+        <button class="ver-btn" data-ver="v6" type="button">
+          <span class="ver-badge v6">궁 v6</span>
           <b>v6 · 대천칭 &amp; 성배</b>
-          <small>황금 천칭·성배 폭포·호수</small>
+          <small>황금 천칭·성배 폭포</small>
+        </button>
+        <button class="ver-btn active" data-ver="v7" type="button">
+          <span class="ver-badge v7">NEW v7</span>
+          <b>v7 · 파이프 오르간</b>
+          <small>9관 오르간·악보·하프</small>
+        </button>
+        <button class="ver-btn" data-ver="v8" type="button">
+          <span class="ver-badge v8">NEW v8</span>
+          <b>v8 · 푸른 월식</b>
+          <small>개기월식·코로나·초승달</small>
+        </button>
+        <button class="ver-btn" data-ver="v9" type="button">
+          <span class="ver-badge v9">NEW v9</span>
+          <b>v9 · 유리 대파쇄</b>
+          <small>스테인드글라스·수정감옥</small>
+        </button>
+        <button class="ver-btn" data-ver="v10" type="button">
+          <span class="ver-badge v10">NEW v10</span>
+          <b>v10 · 성좌 은하수</b>
+          <small>백비둘기 성좌·은하수</small>
         </button>
       </div>
 
@@ -165,8 +185,9 @@
       <div class="control-bar">
         <div class="ctrl-left">
           <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
-          <button id="btn-showcase" class="btn-ghost" type="button">🎬 4종 연속 시연</button>
-          <button id="btn-compare-ver" class="btn-ghost" type="button">🔀 이 스킬 v1→v6 연속 비교</button>
+          <button id="btn-compare-new4" class="btn-ghost btn-new4" type="button">✨ 신규 4종(v7→v10) 연속 보기</button>
+          <button id="btn-showcase" class="btn-ghost" type="button">🎬 4종 스킬 시연</button>
+          <button id="btn-compare-ver" class="btn-ghost" type="button">🔀 전체 v1→v10 비교</button>
           <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
         </div>
         <div class="ctrl-right">
@@ -240,12 +261,13 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="engines/sera-v1.js?v=20261203h"></script>
-  <script src="engines/sera-v2.js?v=20261203h"></script>
-  <script src="engines/sera-v3.js?v=20261203h"></script>
-  <script src="engines/sera-v4.js?v=20261203h"></script>
-  <script src="engines/sera-v5.js?v=20261203h"></script>
-  <script src="engines/sera-v6.js?v=20261203h"></script>
-  <script src="sera-vfx.js?v=20261203h"></script>
+  <script src="engines/sera-v1.js?v=20261203i"></script>
+  <script src="engines/sera-v2.js?v=20261203i"></script>
+  <script src="engines/sera-v3.js?v=20261203i"></script>
+  <script src="engines/sera-v4.js?v=20261203i"></script>
+  <script src="engines/sera-v5.js?v=20261203i"></script>
+  <script src="engines/sera-v6.js?v=20261203i"></script>
+  <script src="engines/sera-v7-v10.js?v=20261203i"></script>
+  <script src="sera-vfx.js?v=20261203i"></script>
 </body>
 </html>

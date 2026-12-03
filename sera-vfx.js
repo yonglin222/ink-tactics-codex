@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.SERA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,7 +20,7 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v6", // 최신 백지 신작 v6 (황금 대천칭 & 성배의 폭포!)
+    version: "v7", // 최신 백지 신작 4종(v7~v10) 중 v7부터 시작!
     skill: "ult",
     mode: "battle",
     speed: 1,
@@ -226,7 +226,36 @@
 
       // 궁극기 버전별 피드백
       if (skillId === "ult") {
-        if (v.id === "v6") {
+        const NEW4_FEEDBACK = {
+          v7:  { t1: 0.30, p1: "오르간 공명 · 무적!", t2: 0.48, pe: "음표 인장 · 도발!", pa: "성가대 결계 -20%" },
+          v8:  { t1: 0.31, p1: "개기월식 · 무적!",    t2: 0.44, pe: "월식 낙인 · 도발!", pa: "달빛 수호 -20%" },
+          v9:  { t1: 0.31, p1: "유리 대파쇄 · 무적!", t2: 0.50, pe: "수정 감옥 · 도발!", pa: "크리스탈 벽 -20%" },
+          v10: { t1: 0.31, p1: "북극성 강림 · 무적!", t2: 0.50, pe: "성좌 낙인 · 도발!", pa: "은하수 다리 -20%" },
+        };
+        if (NEW4_FEEDBACK[v.id]) {
+          const fb = NEW4_FEEDBACK[v.id];
+          if (!ultStep1 && t >= fb.t1) {
+            ultStep1 = true;
+            triggerShake(true);
+            if (seraEl) { seraEl.classList.add("invul-glow"); setTag("sera", "무적 1턴", "invul"); addPop("sera", fb.p1, "gold"); }
+          }
+          if (!ultStep2 && t >= fb.t2) {
+            ultStep2 = true;
+            triggerShake(false);
+            ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
+              setTag(id, "도발", "taunt");
+              addPop(id, fb.pe, "gold");
+            });
+            ["af0", "sera", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) u.classList.add("shield-glow");
+              setTag(id, "받피감-20%", "dr");
+              if (id !== "sera") addPop(id, fb.pa, "buff");
+            });
+          }
+        } else if (v.id === "v6") {
           if (!ultStep1 && t >= 0.28) {
             ultStep1 = true;
             triggerShake(true);
@@ -589,6 +618,16 @@
     playSkill("basic", state.version);
   });
 
+  $("btn-compare-new4").addEventListener("click", () => {
+    state.loop = false;
+    $("btn-loop").textContent = "🔁 반복: OFF";
+    $("btn-loop").classList.remove("active");
+    const batch = ["v7", "v8", "v9", "v10"].filter((k) => VERSIONS[k]);
+    if (!batch.length) return;
+    state.playQueue = batch.slice(1).map((ver) => ({ ver, skill: "ult" }));
+    playSkill("ult", batch[0]);
+  });
+
   $("btn-compare-ver").addEventListener("click", () => {
     state.loop = false;
     $("btn-loop").textContent = "🔁 반복: OFF";
@@ -638,7 +677,7 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
   $("btn-copy-neg").addEventListener("click", () => copyText(curVer().NEGATIVE_PROMPT, "공통 네거티브 프롬프트"));
 
-  // 초기 시작: v6 백지 신작(황금 대천칭 & 성배 폭포) 바로 시연!
+  // 초기 시작: 최신 백지 신작 4종(v7~v10) 중 v7(천상의 파이프 오르간) 바로 시연!
   syncVersionUI();
-  playSkill("ult", "v6");
+  playSkill("ult", "v7");
 })();
