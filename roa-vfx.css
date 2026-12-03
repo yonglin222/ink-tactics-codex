@@ -62,6 +62,50 @@ body.roa-theme {
 .ver-badge.rv10 { background: linear-gradient(90deg, #ffd048, #d62d58); color: #130815; }
 .ver-badge.rv11 { background: linear-gradient(90deg, #54f2b5, #ffd24a); color: #081214; }
 .ver-badge.rv12 { background: linear-gradient(90deg, #ffe566, #2a9df4); color: #081020; }
+.ver-badge.rvpro {
+  background: linear-gradient(90deg, #fff0a8, #ff4d5e, #7bf7ee);
+  color: #090b14;
+  font-size: 10.5px;
+  padding: 2px 9px;
+}
+
+.pro-hero-wrap {
+  margin-bottom: 12px;
+}
+.pro-hero-btn {
+  width: 100%;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(255, 240, 168, 0.72) !important;
+  background: linear-gradient(120deg, rgba(201, 36, 56, 0.28) 0%, rgba(245, 184, 65, 0.2) 50%, rgba(26, 184, 184, 0.26) 100%) !important;
+  box-shadow: 0 0 28px rgba(255, 77, 94, 0.25), inset 0 0 20px rgba(255, 240, 168, 0.12);
+}
+.pro-hero-btn.active {
+  border-color: #fff0a8 !important;
+  box-shadow: 0 0 32px rgba(245, 184, 65, 0.42), inset 0 0 24px rgba(123, 247, 238, 0.18) !important;
+}
+.pro-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pro-hero-left b {
+  font-size: 14.5px !important;
+  color: #fffdf5;
+}
+.pro-hero-cta {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #090c16;
+  background: linear-gradient(90deg, #fff0a8, #7bf7ee);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
 
 .roa-new4-wrap {
   background: linear-gradient(135deg, rgba(217, 43, 58, 0.14), rgba(245, 192, 76, 0.14)) !important;

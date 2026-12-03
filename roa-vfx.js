@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.ROA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["pro", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,7 +20,7 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v9",
+    version: "pro",
     skill: "ult",
     mode: "battle",
     speed: 1,
@@ -205,6 +205,7 @@
     let step1 = false;
     let step2 = false;
     const hitTimes =
+      v.id === "pro" ? [0.22, 0.35, 0.48, 0.62] :
       v.id === "v7" ? [0.32, 0.45, 0.58, 0.71] :
       v.id === "v8" ? [0.34, 0.47, 0.60, 0.73] :
       (v.id === "v5" || v.id === "v6") ? [0.24, 0.40, 0.56, 0.72] :
@@ -228,14 +229,15 @@
       const isFreeKit = ["v9", "v10", "v11", "v12"].includes(v.id);
 
       if (skillId === "basic") {
-        if (!step1 && t >= 0.30) {
+        const bHit = v.id === "pro" ? 0.14 : 0.30;
+        if (!step1 && t >= bHit) {
           step1 = true;
           const ef1 = slotEl("ef1");
           if (ef1) { ef1.classList.add("hit-flash"); setTimeout(() => ef1.classList.remove("hit-flash"), 210); }
-          triggerShake(false);
-          addPop("ef1", v.id === "v9" ? "-1,640 출혈!" : v.id === "v11" ? "-920 ×2!" : "-1,480", "atk");
+          triggerShake(v.id === "pro");
+          addPop("ef1", v.id === "v9" ? "-1,640 출혈!" : v.id === "v11" ? "-920 ×2!" : "-1,580", v.id === "pro" ? "crit" : "atk");
         }
-        if (!step2 && t >= 0.52) {
+        if (!step2 && t >= 0.46) {
           step2 = true;
           if (roaEl) {
             roaEl.classList.add("invul-glow");
@@ -244,7 +246,8 @@
           }
         }
       } else if (skillId === "skill1") {
-        if (!step1 && t >= 0.34) {
+        const s1Hit = v.id === "pro" ? 0.17 : 0.34;
+        if (!step1 && t >= s1Hit) {
           step1 = true;
           triggerShake(true);
           if (v.id === "v9") {
@@ -305,7 +308,7 @@
           });
         }
       } else if (skillId === "ult") {
-        const hitT = v.id === "v1" ? 0.22 : v.id === "v9" ? 0.43 : v.id === "v11" ? 0.41 : v.id === "v10" ? 0.25 : 0.32;
+        const hitT = v.id === "pro" ? 0.26 : v.id === "v1" ? 0.22 : v.id === "v9" ? 0.43 : v.id === "v11" ? 0.41 : v.id === "v10" ? 0.25 : 0.32;
         if (!step1 && t >= hitT) {
           step1 = true;
           triggerShake(true);
@@ -605,5 +608,5 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
 
   syncVersionUI();
-  playSkill("ult", "v9");
+  playSkill("ult", "pro");
 })();

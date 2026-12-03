@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>#02 로아 — 전용 도트 스킬 이펙트 시각화 &amp; 자유 프롬프트</title>
-  <link rel="stylesheet" href="sera-vfx.css?v=20261204b" />
-  <link rel="stylesheet" href="roa-vfx.css?v=20261204b" />
+  <link rel="stylesheet" href="sera-vfx.css?v=20261204c" />
+  <link rel="stylesheet" href="roa-vfx.css?v=20261204c" />
 </head>
 <body class="roa-theme">
   <header class="top-header">
@@ -41,6 +41,18 @@
           <button id="mode-battle" class="pill active" type="button">⚔ 전장 합성 보기</button>
           <button id="mode-solo" class="pill" type="button">🌑 도트 단독 보기</button>
         </div>
+      </div>
+
+      <!-- ★ 차세대 프로 엔진 v2 마스터피스 배너 -->
+      <div class="pro-hero-wrap" role="tablist" aria-label="차세대 프로 엔진 v2 선택">
+        <button class="ver-btn pro-hero-btn active" data-ver="pro" type="button">
+          <div class="pro-hero-left">
+            <span class="ver-badge rvpro">👑 NEW ENGINE v2 · PRO 마스터피스</span>
+            <b>크림슨 템페스트 — 300×400 HD 픽셀 셰이더 엔진 (전 4스킬 전면 재구축)</b>
+            <small>픽셀화 가산 블룸 · 가변 두께 테이퍼 참격 · 2D 노이즈 침식 · 5레이어 입체 구도 · 2프레임 스피드라인 임팩트</small>
+          </div>
+          <span class="pro-hero-cta">▶ PRO 시연 중</span>
+        </button>
       </div>
 
       <!-- 기존 1~2차 버전 선택 바 (v1~v8) -->
@@ -93,8 +105,8 @@
           <span>⚡ <b>완전 신작 스킬 키트 4종 (v9~v12)</b> — 기존 닻·대포·깃발 틀을 전부 버리고 스킬부터 백지 신설계!</span>
         </div>
         <div class="v10-batch-bar">
-          <button class="ver-btn active" data-ver="v9" type="button">
-            <span class="ver-badge rv9">NEW v9</span>
+          <button class="ver-btn" data-ver="v9" type="button">
+            <span class="ver-badge rv9">v9</span>
             <b>v9 · 메갈로돈 백상아리</b>
             <small>상어물기·등지느러미·거대아가리</small>
           </button>
@@ -272,9 +284,11 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="engines/roa-v1-v4.js?v=20261204b"></script>
-  <script src="engines/roa-v5-v8.js?v=20261204b"></script>
-  <script src="engines/roa-v9-v12.js?v=20261204b"></script>
-  <script src="roa-vfx.js?v=20261204b"></script>
+  <script src="engines/vfx-engine-v2.js?v=20261204c"></script>
+  <script src="engines/roa-v1-v4.js?v=20261204c"></script>
+  <script src="engines/roa-v5-v8.js?v=20261204c"></script>
+  <script src="engines/roa-v9-v12.js?v=20261204c"></script>
+  <script src="engines/roa-pro-v2.js?v=20261204c"></script>
+  <script src="roa-vfx.js?v=20261204c"></script>
 </body>
 </html>
