@@ -1,6 +1,6 @@
 (function () {
   const VERSIONS = window.SERA_VFX_VERSIONS || {};
-  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5"].filter((k) => VERSIONS[k]);
+  const VERSION_ORDER = ["v1", "v2", "v3", "v4", "v5", "v6"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length) return;
 
   const $ = (id) => document.getElementById(id);
@@ -20,7 +20,7 @@
   const toastEl = $("toast");
 
   const state = {
-    version: "v5", // 최신 백지 신작 v5 (천구의 & 성당의 종!)
+    version: "v6", // 최신 백지 신작 v6 (황금 대천칭 & 성배의 폭포!)
     skill: "ult",
     mode: "battle",
     speed: 1,
@@ -226,7 +226,29 @@
 
       // 궁극기 버전별 피드백
       if (skillId === "ult") {
-        if (v.id === "v5") {
+        if (v.id === "v6") {
+          if (!ultStep1 && t >= 0.28) {
+            ultStep1 = true;
+            triggerShake(true);
+            if (seraEl) { seraEl.classList.add("invul-glow"); setTag("sera", "무적 1턴", "invul"); addPop("sera", "성배 폭포 · 무적!", "gold"); }
+          }
+          if (!ultStep2 && t >= 0.54) {
+            ultStep2 = true;
+            triggerShake(false);
+            ["ef0", "ef1", "ef2", "eb0", "eb1", "eb2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
+              setTag(id, "도발", "taunt");
+              addPop(id, "천칭 낙인 · 도발!", "gold");
+            });
+            ["af0", "sera", "af2", "ab0", "ab1", "ab2"].forEach((id) => {
+              const u = slotEl(id);
+              if (u) u.classList.add("shield-glow");
+              setTag(id, "받피감-20%", "dr");
+              if (id !== "sera") addPop(id, "성광 호수 -20%", "buff");
+            });
+          }
+        } else if (v.id === "v5") {
           if (!ultStep1 && t >= 0.34) {
             ultStep1 = true;
             triggerShake(true);
@@ -616,7 +638,7 @@
   $("btn-dl-sheet").addEventListener("click", downloadSpriteSheet);
   $("btn-copy-neg").addEventListener("click", () => copyText(curVer().NEGATIVE_PROMPT, "공통 네거티브 프롬프트"));
 
-  // 초기 시작: v5 백지 신작(천구의 & 성당의 종) 바로 시연!
+  // 초기 시작: v6 백지 신작(황금 대천칭 & 성배 폭포) 바로 시연!
   syncVersionUI();
-  playSkill("ult", "v5");
+  playSkill("ult", "v6");
 })();

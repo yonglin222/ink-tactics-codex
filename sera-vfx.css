@@ -145,8 +145,11 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 13px;
 }
-@media (min-width: 820px) {
-  .version-bar { grid-template-columns: repeat(5, 1fr); }
+@media (min-width: 720px) {
+  .version-bar { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1000px) {
+  .version-bar { grid-template-columns: repeat(6, 1fr); }
 }
 .ver-btn {
   text-align: left;
@@ -180,6 +183,7 @@ body {
 .ver-badge.v3 { background: linear-gradient(90deg, #ffe8a3, #6cc6ff); color: #0b1024; }
 .ver-badge.v4 { background: linear-gradient(90deg, #ffdf7a, #ff99c8); color: #160c1f; }
 .ver-badge.v5 { background: linear-gradient(90deg, #7cf5ff, #ffe47a); color: #0a1224; }
+.ver-badge.v6 { background: linear-gradient(90deg, #ffe8a3, #5da9ff); color: #081228; }
 .ver-btn b { font-size: 13px; color: #fffdf5; margin-top: 2px; }
 .ver-btn small { font-size: 11px; color: var(--dim); }
 

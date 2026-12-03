@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>#01 세라 — 전용 도트 스킬 이펙트 시각화 &amp; 프롬프트</title>
-  <link rel="stylesheet" href="sera-vfx.css?v=20261203g" />
+  <link rel="stylesheet" href="sera-vfx.css?v=20261203h" />
 </head>
 <body>
   <header class="top-header">
@@ -41,7 +41,7 @@
         </div>
       </div>
 
-      <!-- 버전 선택 바 (v1 ~ v5 백지 신작) -->
+      <!-- 버전 선택 바 (v1 ~ v6 백지 신작) -->
       <div class="version-bar" id="version-bar" role="tablist" aria-label="이펙트 버전 선택">
         <button class="ver-btn" data-ver="v1" type="button">
           <span class="ver-badge">기본</span>
@@ -56,17 +56,22 @@
         <button class="ver-btn" data-ver="v3" type="button">
           <span class="ver-badge v3">리마스터</span>
           <b>v3 · HD 성광</b>
-          <small>가산 발광 유리돔·십자검</small>
+          <small>유리돔·십자검·리본</small>
         </button>
         <button class="ver-btn" data-ver="v4" type="button">
           <span class="ver-badge v4">궁 v4</span>
           <b>v4 · 천상의 성문</b>
-          <small>황금 성문·창비·성당 방벽</small>
+          <small>황금 성문·창비·방벽</small>
         </button>
-        <button class="ver-btn active" data-ver="v5" type="button">
-          <span class="ver-badge v5">NEW 백지 v5</span>
+        <button class="ver-btn" data-ver="v5" type="button">
+          <span class="ver-badge v5">궁 v5</span>
           <b>v5 · 천구의 &amp; 성종</b>
-          <small>3축 천구의·타종·사슬·성수비</small>
+          <small>3축 천구의·타종·사슬</small>
+        </button>
+        <button class="ver-btn active" data-ver="v6" type="button">
+          <span class="ver-badge v6">NEW 백지 v6</span>
+          <b>v6 · 대천칭 &amp; 성배</b>
+          <small>황금 천칭·성배 폭포·호수</small>
         </button>
       </div>
 
@@ -161,7 +166,7 @@
         <div class="ctrl-left">
           <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
           <button id="btn-showcase" class="btn-ghost" type="button">🎬 4종 연속 시연</button>
-          <button id="btn-compare-ver" class="btn-ghost" type="button">🔀 이 스킬 v1→v5 연속 비교</button>
+          <button id="btn-compare-ver" class="btn-ghost" type="button">🔀 이 스킬 v1→v6 연속 비교</button>
           <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
         </div>
         <div class="ctrl-right">
@@ -235,11 +240,12 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="engines/sera-v1.js?v=20261203g"></script>
-  <script src="engines/sera-v2.js?v=20261203g"></script>
-  <script src="engines/sera-v3.js?v=20261203g"></script>
-  <script src="engines/sera-v4.js?v=20261203g"></script>
-  <script src="engines/sera-v5.js?v=20261203g"></script>
-  <script src="sera-vfx.js?v=20261203g"></script>
+  <script src="engines/sera-v1.js?v=20261203h"></script>
+  <script src="engines/sera-v2.js?v=20261203h"></script>
+  <script src="engines/sera-v3.js?v=20261203h"></script>
+  <script src="engines/sera-v4.js?v=20261203h"></script>
+  <script src="engines/sera-v5.js?v=20261203h"></script>
+  <script src="engines/sera-v6.js?v=20261203h"></script>
+  <script src="sera-vfx.js?v=20261203h"></script>
 </body>
 </html>
