@@ -126,7 +126,9 @@
   }
 
   function renderOverview() {
-    $("deck-overview").innerHTML = decks
+    const el = $("deck-overview");
+    if (!el) return;
+    el.innerHTML = decks
       .map(
         (d) => `
       <div class="ov-card" data-deck-jump="${d.id}">
