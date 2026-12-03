@@ -5,6 +5,10 @@
 
   const JOBS = ["전체", "광휘", "연옥", "낙원", "여명", "월영", "침식", "공명", "몽환", "왜곡", "윤회"];
   const ATTRS = ["전체", "신화", "서사", "금서", "동화", "비극", "희극"];
+  const VFX_STUDIO_MAP = {
+    sera: "sera-vfx.html",
+    roa: "roa-vfx.html",
+  };
 
   const state = {
     query: "",
@@ -180,6 +184,10 @@
           ? c.decks.map((id) => `<span class="mini-tag">${deckMap[id]?.name || id}</span>`).join("")
           : `<span class="mini-tag">범용 힐러</span>`;
         const warnBadge = c.note && c.note.includes("⚠️") ? `<span class="mini-tag warn">확인 필요</span>` : "";
+        const vfxUrl = VFX_STUDIO_MAP[c.id];
+        const vfxBtn = vfxUrl
+          ? `<a class="card-vfx-btn" href="${vfxUrl}" title="${c.name} 도트 스킬 이펙트 라이브 시연">✨ VFX</a>`
+          : "";
 
         return `
         <article class="char-card" data-id="${c.id}" tabindex="0">
@@ -199,7 +207,7 @@
           <div class="card-body">
             <div class="card-concept">${c.concept}</div>
             <div class="card-tagline">"${c.tagline}"</div>
-            <div class="card-tags">${deckBadges}${warnBadge}<button class="card-dl-btn" type="button" data-dl="${c.id}" title="${c.name} 원본 일러스트 다운로드">⬇ 저장</button></div>
+            <div class="card-tags">${deckBadges}${warnBadge}<span class="card-actions-right">${vfxBtn}<button class="card-dl-btn" type="button" data-dl="${c.id}" title="${c.name} 원본 일러스트 다운로드">⬇ 저장</button></span></div>
           </div>
         </article>`;
       })
@@ -235,6 +243,10 @@
 
     const weaponLis = c.weapons.map((w) => `<li>${w}</li>`).join("");
     const noteHtml = c.note ? `<div class="sec-note">${c.note}</div>` : "";
+    const vfxUrl = VFX_STUDIO_MAP[c.id];
+    const vfxModalBtn = vfxUrl
+      ? `<a class="btn-vfx-live" href="${vfxUrl}">✨ ${c.name} 도트 스킬 이펙트 라이브 시연 →</a>`
+      : "";
 
     modalBody.innerHTML = `
       <div class="detail-hero">
@@ -245,6 +257,7 @@
             <button class="btn-dl-primary" type="button" data-dl="${c.id}">⬇ 일러스트 다운로드</button>
             <button class="btn-dl-sub" type="button" data-dl-png="${c.id}" title="PNG 파일로 변환 저장">PNG</button>
           </div>
+          ${vfxModalBtn}
         </div>
         <div>
           <div class="detail-head-meta">
@@ -358,6 +371,8 @@
       return;
     }
 
+    if (e.target.closest("a")) return;
+
     const card = e.target.closest(".char-card");
     if (card) {
       openModalById(card.dataset.id);
@@ -374,7 +389,9 @@
   gridEl.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       if (e.target.closest("button")) return;
-      const card = e.target.closest(".char-card");
+      if (e.target.closest("a")) return;
+
+    const card = e.target.closest(".char-card");
       if (card) {
         e.preventDefault();
         openModalById(card.dataset.id);
