@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>#02 로아 — 전용 도트 스킬 이펙트 시각화 &amp; 자유 프롬프트</title>
+  <link rel="stylesheet" href="sera-vfx.css?v=20261203k" />
+  <link rel="stylesheet" href="roa-vfx.css?v=20261203k" />
+</head>
+<body class="roa-theme">
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <img class="header-avatar" src="img/full/roa.jpg" alt="로아" />
+        <div>
+          <div class="badge-row">
+            <span class="badge-gold">#02 로아 · ROA</span>
+            <span class="badge-crim">광휘(반격 탱커) · 서사</span>
+            <span class="badge-soft">4버전 × 4스킬 (16종)</span>
+          </div>
+          <h1>바다를 달리는 해적 선장 — 전용 도트 스킬 이펙트</h1>
+          <p class="header-concept">붉은 삼각 해적모 · 청백 깃털 · 진홍/호박금 롱코트 · 해적 갈고리 · 호박금 바람과 청록 물보라</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-nav" href="sera-vfx.html">#01 세라 VFX</a>
+        <a class="btn-back" href="./">📖 20인 설명집</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 인터랙티브 도트 이펙트 무대 -->
+    <section class="panel stage-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🏴‍☠️ 실시간 도트 스킬 이펙트 시각화 무대 (전 스킬 4버전)</h2>
+          <p id="ver-desc" class="panel-sub">v1 · 호박풍 &amp; 해수 정통 해적 — 일러스트 원색 직결 정통판 (240×320)</p>
+        </div>
+        <div class="mode-pills">
+          <button id="mode-battle" class="pill active" type="button">⚔ 전장 합성 보기</button>
+          <button id="mode-solo" class="pill" type="button">🌑 도트 단독 보기</button>
+        </div>
+      </div>
+
+      <!-- 4버전 선택 바 (모든 스킬이 버전마다 완전히 다르게 동작!) -->
+      <div class="version-bar roa-ver-bar" id="version-bar" role="tablist" aria-label="이펙트 버전 선택">
+        <button class="ver-btn active" data-ver="v1" type="button">
+          <span class="ver-badge rv1">시안 v1</span>
+          <b>v1 · 호박풍 정통</b>
+          <small>갈고리·흑철닻·4포격·진홍기</small>
+        </button>
+        <button class="ver-btn" data-ver="v2" type="button">
+          <span class="ver-badge rv2">시안 v2</span>
+          <b>v2 · 폭풍 유령선</b>
+          <small>X커틀러스·쇠사슬·현측포·갈레온</small>
+        </button>
+        <button class="ver-btn" data-ver="v3" type="button">
+          <span class="ver-badge rv3">시안 v3</span>
+          <b>v3 · 심해 와류</b>
+          <small>해류훅·소용돌이·수뢰·천해나침반</small>
+        </button>
+        <button class="ver-btn" data-ver="v4" type="button">
+          <span class="ver-badge rv4">시안 v4</span>
+          <b>v4 · 황금 보물선</b>
+          <small>나침반침·12방위닻·화약꽃·보물비</small>
+        </button>
+      </div>
+
+      <!-- 4종 스킬 시전 버튼 바 -->
+      <div class="skill-bar">
+        <button class="sk-btn active" data-skill="basic" type="button">
+          <span class="sk-tag basic">기본공격</span>
+          <b>갈고리 호박 참격</b>
+          <small>단일 100% + 자신 반격 1회</small>
+        </button>
+        <button class="sk-btn" data-skill="skill1" type="button">
+          <span class="sk-tag s1">스킬 1</span>
+          <b>닻 내려!</b>
+          <small>적 전체 도발 + 방어 +25%</small>
+        </button>
+        <button class="sk-btn" data-skill="skill2" type="button">
+          <span class="sk-tag s2">스킬 2</span>
+          <b>대포 일제사격</b>
+          <small>랜덤 4회 공격 각 90%</small>
+        </button>
+        <button class="sk-btn" data-skill="ult" type="button">
+          <span class="sk-tag ult">궁극기</span>
+          <b>해적 깃발</b>
+          <small>아군 공·방 +15% + 반격 3회</small>
+        </button>
+      </div>
+
+      <!-- 무대 본체 -->
+      <div id="stage-frame" class="stage-frame battle-mode">
+        <div class="battle-bg" id="battle-bg">
+          <div class="side-label enemy-label">ENEMY FORMATION (앞줄 3 · 뒷줄 3)</div>
+          <div class="row enemy-back" id="enemy-back">
+            <div class="unit-slot enemy" data-slot="eb0"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb1"><span class="u-role">적 보스</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb2"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row enemy-front" id="enemy-front">
+            <div class="unit-slot enemy" data-slot="ef0"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef1"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef2"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+
+          <div class="stage-divider"><span>VS</span></div>
+
+          <div class="row ally-front" id="ally-front">
+            <div class="unit-slot ally" data-slot="af0"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:86%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally sera-card roa-card" data-slot="roa">
+              <img src="img/roa.jpg" alt="로아" />
+              <span class="sera-name">로아</span>
+              <div class="u-hp"><i style="width:96%"></i></div>
+              <div class="u-tags"></div>
+            </div>
+            <div class="unit-slot ally" data-slot="af2"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:80%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row ally-back" id="ally-back">
+            <div class="unit-slot ally" data-slot="ab0"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:90%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab1"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:92%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab2"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:74%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="side-label ally-label">ALLY FORMATION (로아 · 광휘 반격 탱커)</div>
+        </div>
+
+        <canvas id="vfx-canvas" width="240" height="320"></canvas>
+
+        <!-- 로아 궁극기 시네마틱 일러스트 컷인 오버레이 -->
+        <div id="ult-cutin" class="ult-cutin roa-cutin hidden" aria-hidden="true">
+          <div class="ci-bg"></div>
+          <div class="ci-rays"></div>
+          <div class="ci-band">
+            <div class="ci-halo-ring"></div>
+            <img class="ci-art" src="img/full/roa.jpg" alt="로아 궁극기 컷인" />
+            <div class="ci-sheen"></div>
+          </div>
+          <div class="ci-sparks">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="ci-text">
+            <span class="ci-sub">ULTIMATE · 서사 · 광휘</span>
+            <strong class="ci-title">해적 깃발</strong>
+            <em class="ci-quote">"해적 깃발을 올려라!"</em>
+          </div>
+          <div class="ci-flash"></div>
+        </div>
+
+        <div id="grid-overlay" class="grid-overlay hidden"></div>
+        <div id="stage-banner" class="stage-banner hidden"></div>
+        <div id="float-layer" class="float-layer"></div>
+      </div>
+
+      <!-- 제어 바 -->
+      <div class="control-bar">
+        <div class="ctrl-left">
+          <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
+          <button id="btn-compare-ver" class="btn-ghost btn-new4" type="button">✨ 이 스킬 v1→v4 연속 비교</button>
+          <button id="btn-showcase" class="btn-ghost" type="button">🎬 이 버전 4종 스킬 시연</button>
+          <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
+        </div>
+        <div class="ctrl-right">
+          <div class="speed-group" role="group" aria-label="재생 속도">
+            <button class="sp-btn" data-sp="0.5" type="button">0.5×</button>
+            <button class="sp-btn active" data-sp="1" type="button">1×</button>
+            <button class="sp-btn" data-sp="1.5" type="button">1.5×</button>
+          </div>
+          <button id="btn-cutin" class="btn-ghost active" type="button">🌟 궁 컷인: ON</button>
+          <button id="btn-grid" class="btn-ghost" type="button">▦ 픽셀 격자</button>
+        </div>
+      </div>
+
+      <!-- 스프라이트 시트 프레임 뷰어 -->
+      <div class="sheet-box">
+        <div class="sheet-head">
+          <div>
+            <strong id="sheet-title">스프라이트 시트 프레임 분해</strong>
+            <span id="sheet-meta" class="sheet-meta"></span>
+          </div>
+          <button id="btn-dl-sheet" class="btn-outline-sm" type="button">⬇ 스프라이트 시트 PNG 저장</button>
+        </div>
+        <div id="sheet-strip" class="sheet-strip"></div>
+        <div id="frame-caption" class="frame-caption"></div>
+      </div>
+    </section>
+
+    <!-- 2. 버전별 자유 팔레트 (고정 부정 프롬프트 해제!) -->
+    <section class="panel spec-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎨 선택된 버전의 자유 팔레트 (클릭 시 HEX 복사)</h2>
+          <p class="panel-sub">버전(v1~v4)을 바꿀 때마다 색감과 연출 톤이 자유롭게 바뀝니다.</p>
+        </div>
+      </div>
+
+      <div id="palette-grid" class="palette-grid"></div>
+
+      <div class="free-prompt-banner">
+        <span>🔓 <b>고정 부정 프롬프트(Negative Lock) 해제됨</b></span>
+        <p>다양한 이펙트 발상을 제한하지 않도록 공통 고정 네거티브 프롬프트를 제거했습니다. 아래 4종 스킬의 영문·한글 프롬프트도 긍정 묘사 중심으로 자유롭게 확장 가능합니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. 스킬별 도트 이펙트 자유 프롬프트 카드 4종 -->
+    <section class="panel prompts-panel">
+      <div class="panel-head">
+        <div>
+          <h2>📜 로아 스킬별 전용 도트 이펙트 프롬프트 (선택된 버전 4종)</h2>
+          <p class="panel-sub">상단에서 v1~v4 버전을 바꾸면 4종 스킬의 영문/한글 프롬프트와 프레임 구성이 모두 함께 전환됩니다.</p>
+        </div>
+      </div>
+
+      <div id="prompt-cards" class="prompt-cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    《잉크 택틱스: 소녀의 탑》 #02 로아 전용 도트 스킬 이펙트 스튜디오 · <a href="sera-vfx.html">#01 세라 VFX</a> · <a href="./">20인 캐릭터 설명집</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="engines/roa-v1-v4.js?v=20261203k"></script>
+  <script src="roa-vfx.js?v=20261203k"></script>
+</body>
+</html>

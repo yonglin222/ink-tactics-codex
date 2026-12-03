@@ -1,0 +1,119 @@
+/* #02 로아 전용 진홍 · 호박금 · 해수청록 해적 테마 오버라이드 */
+body.roa-theme {
+  --gold: #f2a93b;
+  --gold-soft: rgba(242, 169, 59, 0.16);
+  --border: rgba(242, 169, 59, 0.24);
+  --border-hi: rgba(242, 169, 59, 0.56);
+  background: radial-gradient(circle at 20% 0%, #2d141d 0%, #0b0d16 56%);
+}
+
+.badge-crim {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(201, 56, 56, 0.24);
+  color: #ff9c9c;
+  border: 1px solid rgba(232, 69, 69, 0.5);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-nav {
+  display: inline-block;
+  text-decoration: none;
+  color: #cfe4ff;
+  background: rgba(93, 169, 255, 0.14);
+  border: 1px solid rgba(93, 169, 255, 0.42);
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.btn-nav:hover {
+  background: #5da9ff;
+  color: #0b1122;
+}
+
+/* 로아 4버전 4열 깔끔 정렬 */
+.roa-ver-bar {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+@media (min-width: 720px) {
+  .roa-ver-bar {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+.ver-badge.rv1 { background: linear-gradient(90deg, #f2a93b, #2ea6a6); color: #0c0d16; }
+.ver-badge.rv2 { background: linear-gradient(90deg, #e84545, #ffe382); color: #16090e; }
+.ver-badge.rv3 { background: linear-gradient(90deg, #8bf5e6, #3fa2f6); color: #06141e; }
+.ver-badge.rv4 { background: linear-gradient(90deg, #ffd04d, #d92b4b); color: #160b14; }
+
+.roa-card {
+  border-color: #f2a93b !important;
+  box-shadow: 0 0 16px rgba(242, 169, 59, 0.35) !important;
+}
+
+/* 로아 전용 반격/공방 태그 색상 */
+.u-tag.counter { background: linear-gradient(90deg, #f2a93b, #ff6d59); color: #140808; }
+.u-tag.def { background: #7ae8df; color: #07191c; }
+.u-tag.buff { background: #ffe382; color: #181105; }
+
+/* 로아 시네마틱 컷인 (진홍 · 호박금 · 해수청록) */
+.roa-cutin .ci-bg {
+  background: radial-gradient(circle at 52% 42%, rgba(201, 56, 56, 0.56) 0%, rgba(12, 10, 18, 0.96) 72%);
+}
+.roa-cutin .ci-rays {
+  background: repeating-conic-gradient(
+    from 0deg at 52% 44%,
+    rgba(242, 169, 59, 0.18) 0deg 6deg,
+    transparent 6deg 18deg,
+    rgba(46, 166, 166, 0.14) 18deg 24deg,
+    transparent 24deg 36deg
+  );
+}
+.roa-cutin .ci-band {
+  border-top-color: #ffe28a;
+  border-bottom-color: #e84545;
+  background: linear-gradient(125deg, #240c14 0%, #6b1a24 46%, #142a33 100%);
+  box-shadow:
+    0 0 28px rgba(242, 169, 59, 0.65),
+    0 0 60px rgba(201, 56, 56, 0.45),
+    inset 0 0 40px rgba(14, 10, 18, 0.85);
+}
+.roa-cutin .ci-halo-ring {
+  border-color: rgba(255, 226, 138, 0.72);
+  box-shadow: 0 0 32px rgba(242, 169, 59, 0.65), inset 0 0 24px rgba(122, 232, 223, 0.35);
+}
+.roa-cutin .ci-art {
+  object-position: center 14%;
+  filter: drop-shadow(0 0 22px rgba(242, 169, 59, 0.85)) contrast(1.06) saturate(1.12);
+}
+.roa-cutin .ci-sub { color: #7ae8df; }
+.roa-cutin .ci-title {
+  background: linear-gradient(180deg, #fffdf2 12%, #ffe28a 58%, #e84545 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.roa-cutin .ci-flash {
+  background: radial-gradient(circle at 50% 45%, #fffdf2 0%, #ffe28a 45%, #e84545 100%);
+}
+
+/* 자유 프롬프트 안내 배너 (고정 네거티브 제거 대체) */
+.free-prompt-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(46, 166, 166, 0.14), rgba(242, 169, 59, 0.12));
+  border: 1px solid rgba(122, 232, 223, 0.35);
+  font-size: 12.5px;
+  color: #e4f5f4;
+}
+.free-prompt-banner b { color: #ffe28a; }
+.free-prompt-banner p { margin-top: 4px; color: var(--dim); font-size: 12px; }
