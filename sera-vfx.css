@@ -134,6 +134,53 @@ body {
 }
 .pill.active { background: var(--gold); color: #101422; border-color: var(--gold); }
 
+/* 버전 선택 바 */
+.version-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: rgba(8, 11, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+}
+@media (min-width: 680px) {
+  .version-bar { grid-template-columns: repeat(3, 1fr); }
+}
+.ver-btn {
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 9px 11px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.ver-btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+.ver-btn.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(232, 196, 104, 0.2), rgba(93, 169, 255, 0.14));
+  box-shadow: 0 0 0 1px rgba(232, 196, 104, 0.35);
+}
+.ver-badge {
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #101422;
+}
+.ver-badge.v2 { background: #9bd4ff; color: #0a1428; }
+.ver-badge.v3 { background: linear-gradient(90deg, #ffe8a3, #6cc6ff); color: #0b1024; }
+.ver-btn b { font-size: 13px; color: #fffdf5; margin-top: 2px; }
+.ver-btn small { font-size: 11px; color: var(--dim); }
+
 /* 4종 스킬 선택 바 */
 .skill-bar {
   display: grid;
