@@ -49,6 +49,65 @@
     }
   }
 
+  function fullImgOf(c) {
+    return c.img.replace(/^img\//, "img/full/");
+  }
+
+  function triggerBlobDownload(blob, filename, label) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast(`${label} 다운로드 시작`);
+  }
+
+  async function downloadIllustration(id, asPng = false) {
+    const c = chars.find((x) => x.id === id);
+    if (!c) return;
+    const noStr = String(c.no).padStart(2, "0");
+    const src = fullImgOf(c);
+    const ext = src.split(".").pop() || "webp";
+    const baseName = `${noStr}_${c.name}_${c.id}`;
+    try {
+      if (!asPng) {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error("fetch failed");
+        const blob = await res.blob();
+        triggerBlobDownload(blob, `${baseName}.${ext}`, `${c.name} 원본 일러스트`);
+        return;
+      }
+      // PNG 변환 다운로드
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = src;
+      });
+      const cv = document.createElement("canvas");
+      cv.width = img.naturalWidth;
+      cv.height = img.naturalHeight;
+      cv.getContext("2d").drawImage(img, 0, 0);
+      cv.toBlob((blob) => {
+        if (blob) triggerBlobDownload(blob, `${baseName}.png`, `${c.name} PNG 일러스트`);
+        else showToast("PNG 변환에 실패했습니다");
+      }, "image/png");
+    } catch (_) {
+      // 폴백: 직접 링크 다운로드
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = `${baseName}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`${c.name} 일러스트 다운로드`);
+    }
+  }
+
   function renderChips() {
     $("job-chips").innerHTML = JOBS.map(
       (j) => `<button class="chip ${state.job === j ? "active" : ""}" data-type="job" data-val="${j}">${j}</button>`
@@ -138,7 +197,7 @@
           <div class="card-body">
             <div class="card-concept">${c.concept}</div>
             <div class="card-tagline">"${c.tagline}"</div>
-            <div class="card-tags">${deckBadges}${warnBadge}</div>
+            <div class="card-tags">${deckBadges}${warnBadge}<button class="card-dl-btn" type="button" data-dl="${c.id}" title="${c.name} 원본 일러스트 다운로드">⬇ 저장</button></div>
           </div>
         </article>`;
       })
@@ -178,8 +237,12 @@
     modalBody.innerHTML = `
       <div class="detail-hero">
         <div class="detail-art-box">
-          <img src="${c.img}" alt="${c.name}" />
+          <img src="${fullImgOf(c)}" alt="${c.name}" />
           <div class="detail-img-id">대표 일러스트: ${c.imgId}</div>
+          <div class="detail-dl-row">
+            <button class="btn-dl-primary" type="button" data-dl="${c.id}">⬇ 일러스트 다운로드</button>
+            <button class="btn-dl-sub" type="button" data-dl-png="${c.id}" title="PNG 파일로 변환 저장">PNG</button>
+          </div>
         </div>
         <div>
           <div class="detail-head-meta">
@@ -279,6 +342,20 @@
       return;
     }
 
+    const dlBtn = e.target.closest("[data-dl]");
+    if (dlBtn) {
+      e.stopPropagation();
+      downloadIllustration(dlBtn.dataset.dl, false);
+      return;
+    }
+
+    const dlPngBtn = e.target.closest("[data-dl-png]");
+    if (dlPngBtn) {
+      e.stopPropagation();
+      downloadIllustration(dlPngBtn.dataset.dlPng, true);
+      return;
+    }
+
     const card = e.target.closest(".char-card");
     if (card) {
       openModalById(card.dataset.id);
@@ -294,6 +371,7 @@
 
   gridEl.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
+      if (e.target.closest("button")) return;
       const card = e.target.closest(".char-card");
       if (card) {
         e.preventDefault();

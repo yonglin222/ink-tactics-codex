@@ -383,9 +383,26 @@ body {
 .card-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
   margin-top: auto;
   padding-top: 4px;
+}
+.card-dl-btn {
+  margin-left: auto;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.card-dl-btn:hover {
+  background: var(--gold);
+  color: #111521;
 }
 .mini-tag {
   font-size: 10px;
@@ -510,6 +527,38 @@ body {
   background: rgba(10, 13, 22, 0.9);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
+.detail-dl-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(10, 13, 22, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.btn-dl-primary {
+  flex: 1;
+  background: var(--gold);
+  color: #111521;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.btn-dl-primary:hover { filter: brightness(1.08); }
+.btn-dl-sub {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-dl-sub:hover { border-color: var(--gold); color: var(--gold); }
 
 .detail-head-meta {
   display: flex;
