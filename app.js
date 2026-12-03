@@ -6,9 +6,9 @@
   const JOBS = ["전체", "광휘", "연옥", "낙원", "여명", "월영", "침식", "공명", "몽환", "왜곡", "윤회"];
   const ATTRS = ["전체", "신화", "서사", "금서", "동화", "비극", "희극"];
   const VFX_STUDIO_MAP = {
-    sera: "sera-vfx.html",
-    roa: "roa-vfx.html",
-    rize: "rize-vfx.html",
+    sera: "vfx.html?c=sera",
+    roa: "vfx.html?c=roa",
+    rize: "vfx.html?c=rize",
     ria: "vfx.html?c=ria",
     rumi: "vfx.html?c=rumi",
     yeonhwa: "vfx.html?c=yeonhwa",

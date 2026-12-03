@@ -1,15 +1,14 @@
 (function () {
   const ALL_CHARS = window.CHARACTERS || [];
   const REGISTRY = window.CHAR_VFX_REGISTRY || {};
-  const SPECIAL_PAGES = { sera: "sera-vfx.html", roa: "roa-vfx.html", rize: "rize-vfx.html" };
 
   const params = new URLSearchParams(location.search);
-  let charId = params.get("c") || "ria";
+  let charId = params.get("c") || "sera";
   if (!REGISTRY[charId]) {
-    charId = Object.keys(REGISTRY)[0] || "ria";
+    charId = Object.keys(REGISTRY)[0] || "sera";
   }
 
-  const charInfo = ALL_CHARS.find((c) => c.id === charId) || ALL_CHARS[3];
+  const charInfo = ALL_CHARS.find((c) => c.id === charId) || ALL_CHARS[0];
   const VERSIONS = REGISTRY[charId] || {};
   const VERSION_ORDER = ["v1", "v2", "v3", "v4"].filter((k) => VERSIONS[k]);
   if (!VERSION_ORDER.length || !charInfo) return;
@@ -56,8 +55,8 @@
   $("ci-quote").textContent = `"${charInfo.lines.ult}"`;
   $("prompt-sec-title").textContent = `📜 ${charInfo.name} 스킬별 전용 도트 이펙트 프롬프트 (선택된 버전 4종)`;
 
-  // 20인 빠른 전환 스트립 & 이전/다음 버튼
-  const charUrl = (id) => SPECIAL_PAGES[id] || `vfx.html?c=${id}`;
+  // 20인 빠른 전환 스트립 & 이전/다음 버튼 (전원 PRO v3 통합 스튜디오!)
+  const charUrl = (id) => `vfx.html?c=${id}`;
   $("char-strip").innerHTML = ALL_CHARS.map((c) => {
     const n = String(c.no).padStart(2, "0");
     return `<a class="cs-pill ${c.id === charId ? "active" : ""}" href="${charUrl(c.id)}"><img src="${c.img}" alt="${c.name}" />#${n} ${c.name}</a>`;
@@ -120,7 +119,14 @@
     }
   }
 
+  const comboBadge = $("combo-badge");
+  let comboCount = 0;
+  let popSeq = 0;
+
   function resetSlots() {
+    comboCount = 0;
+    popSeq = 0;
+    if (comboBadge) comboBadge.classList.add("hidden");
     document.querySelectorAll(".unit-slot").forEach((el) => {
       el.classList.remove("hit-flash", "cast-pop", "shield-glow", "invul-glow");
       const sh = el.querySelector(".u-sh");
@@ -137,6 +143,18 @@
     floatLayer.innerHTML = "";
   }
 
+  function bumpCombo(n) {
+    if (!comboBadge || state.mode !== "battle") return;
+    comboCount += n;
+    if (comboCount < 2) return;
+    comboBadge.querySelector("b").textContent = `${comboCount}`;
+    comboBadge.querySelector("span").textContent = comboCount >= 6 ? "MAX COMBO!" : "HITS!";
+    comboBadge.classList.remove("hidden");
+    comboBadge.style.animation = "none";
+    void comboBadge.offsetWidth;
+    comboBadge.style.animation = "";
+  }
+
   function slotEl(name) { return document.querySelector(`.unit-slot[data-slot="${name}"]`); }
 
   function addPop(slotName, text, cls = "atk", dy = 0) {
@@ -148,8 +166,11 @@
     const d = document.createElement("div");
     d.className = `dmg-pop ${cls}`;
     d.textContent = text;
-    d.style.left = `${((r.left - fr.left + r.width / 2) / fr.width) * 100}%`;
-    d.style.top = `${((r.top - fr.top + r.height * 0.45 + dy) / fr.height) * 100}%`;
+    popSeq += 1;
+    const jx = ((popSeq % 5) - 2) * 8;
+    const jy = ((popSeq % 3) - 1) * 9;
+    d.style.left = `${((r.left - fr.left + r.width / 2 + jx) / fr.width) * 100}%`;
+    d.style.top = `${((r.top - fr.top + r.height * 0.42 + dy + jy) / fr.height) * 100}%`;
     floatLayer.appendChild(d);
     setTimeout(() => d.remove(), 950);
   }
@@ -227,9 +248,10 @@
     if (!fb) return;
     if (fb.shake) triggerShake(fb.shake === "lg");
     if (fb.hitEnemies && fb.hitEnemies.length) {
+      bumpCombo(fb.comboAdd || 1);
       fb.hitEnemies.forEach((id) => {
         const u = slotEl(id);
-        if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 230); }
+        if (u) { u.classList.add("hit-flash"); setTimeout(() => u.classList.remove("hit-flash"), 200); }
         if (fb.dmgText) addPop(id, fb.dmgText, fb.dmgCls || "crit");
         if (fb.enemyTag) setTag(id, fb.enemyTag, fb.enemyTagCls || "cc");
       });
@@ -431,7 +453,7 @@
           </div>
           <button class="btn-outline-sm" type="button" data-play-jump="${sk.id}">▶ 무대에서 시연</button>
         </div>
-        <div class="p-effect"><b>현재 공식 스킬:</b> ${sk.effect}</div>
+        <div class="p-effect"><b>개편 스킬 (다단히트·콤보):</b> ${sk.effect}</div>
         <p class="p-intent">${sk.intent}</p>
         <ul class="frame-list">${sk.frameDescs.map((d) => `<li>${d}</li>`).join("")}</ul>
         <div class="prompt-block">
