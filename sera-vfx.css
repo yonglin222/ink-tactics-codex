@@ -423,6 +423,197 @@ body {
   pointer-events: none;
   z-index: 5;
 }
+
+/* 궁극기 시네마틱 일러스트 컷인 */
+.ult-cutin {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  pointer-events: none;
+  --ci-dur: 1180ms;
+}
+.ult-cutin .ci-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 55% 42%, rgba(43, 98, 204, 0.55) 0%, rgba(7, 11, 24, 0.96) 72%);
+  animation: ciFadeIn var(--ci-dur) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.ult-cutin .ci-rays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(
+    from 0deg at 52% 44%,
+    rgba(232, 196, 104, 0.14) 0deg 6deg,
+    transparent 6deg 18deg,
+    rgba(93, 169, 255, 0.12) 18deg 24deg,
+    transparent 24deg 36deg
+  );
+  animation: ciRaySpin var(--ci-dur) linear forwards;
+}
+.ult-cutin .ci-band {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: 11%;
+  bottom: 18%;
+  transform: skewY(-7deg);
+  overflow: hidden;
+  border-top: 2.5px solid #fff0b8;
+  border-bottom: 2.5px solid #e8c468;
+  box-shadow:
+    0 0 28px rgba(93, 169, 255, 0.65),
+    0 0 60px rgba(232, 196, 104, 0.35),
+    inset 0 0 40px rgba(10, 18, 42, 0.85);
+  background: linear-gradient(125deg, #0c1738 0%, #1c3f8a 45%, #0e1a3d 100%);
+  animation: ciBandOpen var(--ci-dur) cubic-bezier(0.12, 0.88, 0.24, 1) forwards;
+}
+.ult-cutin .ci-halo-ring {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%) skewY(7deg);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 240, 184, 0.65);
+  box-shadow: 0 0 32px rgba(232, 196, 104, 0.6), inset 0 0 24px rgba(155, 212, 255, 0.4);
+  animation: ciHaloPulse var(--ci-dur) ease-out forwards;
+}
+.ult-cutin .ci-art {
+  position: absolute;
+  left: 50%;
+  top: -10%;
+  width: 108%;
+  height: 132%;
+  object-fit: cover;
+  object-position: center 11%;
+  transform-origin: center 25%;
+  filter: drop-shadow(0 0 22px rgba(155, 212, 255, 0.85)) contrast(1.06) saturate(1.1);
+  animation: ciArtSlide var(--ci-dur) cubic-bezier(0.12, 0.9, 0.2, 1) forwards;
+}
+.ult-cutin .ci-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 253, 245, 0.55) 48%, rgba(155, 212, 255, 0.35) 54%, transparent 72%);
+  transform: translateX(-120%);
+  animation: ciSheen var(--ci-dur) ease-in-out forwards;
+}
+.ult-cutin .ci-sparks i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fffdf5;
+  box-shadow: 0 0 8px #ffe8a3, 0 0 14px #5da9ff;
+  border-radius: 1px;
+  animation: ciSpark var(--ci-dur) ease-out forwards;
+}
+.ult-cutin .ci-sparks i:nth-child(1) { left: 14%; top: 28%; }
+.ult-cutin .ci-sparks i:nth-child(2) { left: 82%; top: 22%; width: 6px; height: 6px; }
+.ult-cutin .ci-sparks i:nth-child(3) { left: 26%; top: 68%; }
+.ult-cutin .ci-sparks i:nth-child(4) { left: 74%; top: 62%; width: 5px; height: 5px; }
+.ult-cutin .ci-sparks i:nth-child(5) { left: 9%;  top: 52%; }
+.ult-cutin .ci-sparks i:nth-child(6) { left: 88%; top: 44%; }
+.ult-cutin .ci-sparks i:nth-child(7) { left: 42%; top: 18%; width: 5px; height: 5px; }
+.ult-cutin .ci-sparks i:nth-child(8) { left: 61%; top: 75%; }
+
+.ult-cutin .ci-text {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 24px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-shadow: 0 2px 12px rgba(5, 9, 22, 0.95), 0 0 18px rgba(43, 98, 204, 0.75);
+  animation: ciTextIn var(--ci-dur) cubic-bezier(0.14, 0.9, 0.25, 1) forwards;
+}
+.ult-cutin .ci-sub {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #9bd4ff;
+}
+.ult-cutin .ci-title {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fffdf5 15%, #ffe699 68%, #e8ae4a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.9));
+}
+.ult-cutin .ci-quote {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #eef5ff;
+  margin-top: 2px;
+}
+.ult-cutin .ci-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fffdf5 0%, #ffe8a3 45%, #5da9ff 100%);
+  opacity: 0;
+  z-index: 6;
+  animation: ciEndFlash var(--ci-dur) ease-in-out forwards;
+}
+
+@keyframes ciFadeIn {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ciRaySpin {
+  0% { transform: rotate(0deg) scale(1); opacity: 0; }
+  18% { opacity: 0.95; }
+  85% { opacity: 0.95; }
+  100% { transform: rotate(28deg) scale(1.08); opacity: 0; }
+}
+@keyframes ciBandOpen {
+  0% { transform: skewY(-7deg) scaleY(0.04); opacity: 0; }
+  14% { transform: skewY(-7deg) scaleY(1.03); opacity: 1; }
+  22% { transform: skewY(-7deg) scaleY(1); opacity: 1; }
+  84% { transform: skewY(-7deg) scaleY(1); opacity: 1; }
+  100% { transform: skewY(-7deg) scaleY(1.08); opacity: 0; }
+}
+@keyframes ciArtSlide {
+  0% { transform: translate(-34%, 4%) skewY(7deg) scale(1.24); opacity: 0; }
+  18% { transform: translate(-49%, 0%) skewY(7deg) scale(1.10); opacity: 1; }
+  82% { transform: translate(-52%, -2%) skewY(7deg) scale(1.03); opacity: 1; }
+  100% { transform: translate(-55%, -4%) skewY(7deg) scale(1.12); opacity: 0; }
+}
+@keyframes ciHaloPulse {
+  0% { transform: translateX(-50%) skewY(7deg) scale(0.6) rotate(0deg); opacity: 0; }
+  22% { transform: translateX(-50%) skewY(7deg) scale(1.04) rotate(25deg); opacity: 1; }
+  86% { transform: translateX(-50%) skewY(7deg) scale(1.12) rotate(70deg); opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@keyframes ciSheen {
+  0%, 16% { transform: translateX(-130%); }
+  52% { transform: translateX(130%); }
+  100% { transform: translateX(130%); }
+}
+@keyframes ciSpark {
+  0% { transform: translate(0, 14px) scale(0.3); opacity: 0; }
+  25% { opacity: 1; }
+  85% { transform: translate(12px, -26px) scale(1.2); opacity: 0.9; }
+  100% { transform: translate(18px, -36px) scale(0.4); opacity: 0; }
+}
+@keyframes ciTextIn {
+  0% { transform: translateX(-34px); opacity: 0; }
+  20% { transform: translateX(0); opacity: 1; }
+  82% { transform: translateX(6px); opacity: 1; }
+  100% { transform: translateX(24px); opacity: 0; }
+}
+@keyframes ciEndFlash {
+  0%, 76% { opacity: 0; }
+  89% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
 .grid-overlay {
   position: absolute;
   inset: 0;

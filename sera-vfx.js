@@ -11,6 +11,7 @@
   const stageFrame = $("stage-frame");
   const bannerEl = $("stage-banner");
   const floatLayer = $("float-layer");
+  const cutinEl = $("ult-cutin");
   const sheetStrip = $("sheet-strip");
   const sheetTitle = $("sheet-title");
   const sheetMeta = $("sheet-meta");
@@ -25,7 +26,9 @@
     speed: 1,
     loop: false,
     grid: false,
+    cutin: true, // 궁극기 일러스트 컷인 ON 기본!
     raf: 0,
+    cutinTimer: 0,
     playing: false,
     playQueue: [], // [{ ver, skill }]
   };
@@ -131,8 +134,37 @@
     renderStudio();
   }
 
+  function hideCutin() {
+    clearTimeout(state.cutinTimer);
+    if (cutinEl) cutinEl.classList.add("hidden");
+  }
+
+  function runUltCutin(onDone) {
+    hideCutin();
+    if (!cutinEl || !state.cutin) {
+      onDone();
+      return;
+    }
+    const durMs = Math.round(1180 / Math.min(1.5, Math.max(0.5, state.speed)));
+    cutinEl.style.setProperty("--ci-dur", `${durMs}ms`);
+    cutinEl.classList.remove("hidden");
+    // CSS 애니메이션 처음부터 깔끔히 재시작
+    cutinEl.querySelectorAll(".ci-bg,.ci-rays,.ci-band,.ci-halo-ring,.ci-art,.ci-sheen,.ci-sparks i,.ci-text,.ci-flash").forEach((node) => {
+      node.style.animation = "none";
+      void node.offsetWidth;
+      node.style.animation = "";
+    });
+
+    // 컷인 피크 직전(88% 지점) 순백 플래시와 함께 이펙트 즉시 폭발 전환!
+    state.cutinTimer = setTimeout(() => {
+      onDone();
+      setTimeout(() => hideCutin(), Math.round(durMs * 0.14));
+    }, Math.round(durMs * 0.87));
+  }
+
   function playSkill(skillId, versionId = state.version) {
     cancelAnimationFrame(state.raf);
+    hideCutin();
     if (versionId !== state.version && VERSIONS[versionId]) {
       state.version = versionId;
       syncVersionUI();
@@ -147,10 +179,27 @@
     renderSpriteStrip(skillId);
 
     resetSlots();
-    showBanner(v.short, sk.slot, sk.name);
-    const seraEl = slotEl("sera");
-    if (seraEl) seraEl.classList.add("cast-pop");
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    const startFx = () => {
+      showBanner(v.short, sk.slot, sk.name);
+      const seraEl = slotEl("sera");
+      if (seraEl) seraEl.classList.add("cast-pop");
+      startCanvasLoop(v, sk, skillId, seraEl);
+    };
+
+    if (skillId === "ult" && state.cutin) {
+      bannerEl.classList.add("hidden");
+      state.playing = true;
+      runUltCutin(startFx);
+    } else {
+      startFx();
+    }
+  }
+
+  function startCanvasLoop(v, sk, skillId, seraEl) {
     const t0 = performance.now();
     const dur = sk.duration / state.speed;
     let triggeredMid = false;
@@ -328,6 +377,7 @@
 
       tile.addEventListener("click", () => {
         cancelAnimationFrame(state.raf);
+        hideCutin();
         state.loop = false;
         state.playQueue = [];
         $("btn-loop").textContent = "🔁 반복: OFF";
@@ -508,6 +558,13 @@
     $("btn-loop").textContent = `🔁 반복: ${state.loop ? "ON" : "OFF"}`;
     $("btn-loop").classList.toggle("active", state.loop);
     if (state.loop && !state.playing) playSkill(state.skill, state.version);
+  });
+
+  $("btn-cutin").addEventListener("click", () => {
+    state.cutin = !state.cutin;
+    $("btn-cutin").textContent = `🌟 궁 컷인: ${state.cutin ? "ON" : "OFF"}`;
+    $("btn-cutin").classList.toggle("active", state.cutin);
+    if (!state.cutin) hideCutin();
   });
 
   $("btn-grid").addEventListener("click", () => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>#01 세라 — 전용 도트 스킬 이펙트 시각화 &amp; 프롬프트</title>
-  <link rel="stylesheet" href="sera-vfx.css?v=20261203d" />
+  <link rel="stylesheet" href="sera-vfx.css?v=20261203e" />
 </head>
 <body>
   <header class="top-header">
@@ -122,6 +122,25 @@
 
         <!-- 정수 픽셀 VFX 캔버스 (버전에 따라 240x320 / 300x400 자동 전환) -->
         <canvas id="vfx-canvas" width="240" height="320"></canvas>
+        <!-- 궁극기 시네마틱 일러스트 컷인 오버레이 -->
+        <div id="ult-cutin" class="ult-cutin hidden" aria-hidden="true">
+          <div class="ci-bg"></div>
+          <div class="ci-rays"></div>
+          <div class="ci-band">
+            <div class="ci-halo-ring"></div>
+            <img class="ci-art" src="img/full/sera.jpg" alt="세라 궁극기 컷인" />
+            <div class="ci-sheen"></div>
+          </div>
+          <div class="ci-sparks">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="ci-text">
+            <span class="ci-sub">ULTIMATE · 신화 · 광휘</span>
+            <strong class="ci-title">대천사 강림</strong>
+            <em class="ci-quote">"대천사여, 강림하소서!"</em>
+          </div>
+          <div class="ci-flash"></div>
+        </div>
         <div id="grid-overlay" class="grid-overlay hidden"></div>
         <div id="stage-banner" class="stage-banner hidden"></div>
         <div id="float-layer" class="float-layer"></div>
@@ -141,6 +160,7 @@
             <button class="sp-btn active" data-sp="1" type="button">1×</button>
             <button class="sp-btn" data-sp="1.5" type="button">1.5×</button>
           </div>
+          <button id="btn-cutin" class="btn-ghost active" type="button">🌟 궁 컷인: ON</button>
           <button id="btn-grid" class="btn-ghost" type="button">▦ 픽셀 격자</button>
         </div>
       </div>
@@ -205,9 +225,9 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="engines/sera-v1.js?v=20261203d"></script>
-  <script src="engines/sera-v2.js?v=20261203d"></script>
-  <script src="engines/sera-v3.js?v=20261203d"></script>
-  <script src="sera-vfx.js?v=20261203d"></script>
+  <script src="engines/sera-v1.js?v=20261203e"></script>
+  <script src="engines/sera-v2.js?v=20261203e"></script>
+  <script src="engines/sera-v3.js?v=20261203e"></script>
+  <script src="sera-vfx.js?v=20261203e"></script>
 </body>
 </html>
