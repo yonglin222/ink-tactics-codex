@@ -9,6 +9,23 @@
     sera: "sera-vfx.html",
     roa: "roa-vfx.html",
     rize: "rize-vfx.html",
+    ria: "vfx.html?c=ria",
+    rumi: "vfx.html?c=rumi",
+    yeonhwa: "vfx.html?c=yeonhwa",
+    rin: "vfx.html?c=rin",
+    sea: "vfx.html?c=sea",
+    yuna: "vfx.html?c=yuna",
+    karin: "vfx.html?c=karin",
+    sora: "vfx.html?c=sora",
+    eve: "vfx.html?c=eve",
+    hana: "vfx.html?c=hana",
+    miyu: "vfx.html?c=miyu",
+    mari: "vfx.html?c=mari",
+    jiwoo: "vfx.html?c=jiwoo",
+    noah: "vfx.html?c=noah",
+    harin: "vfx.html?c=harin",
+    haru: "vfx.html?c=haru",
+    doa: "vfx.html?c=doa",
   };
 
   const state = {

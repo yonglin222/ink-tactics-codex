@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>20인 캐릭터 전용 도트 스킬 이펙트 스튜디오 (PRO 엔진 v2)</title>
+  <link rel="stylesheet" href="sera-vfx.css?v=20261204f" />
+  <link rel="stylesheet" href="roa-vfx.css?v=20261204f" />
+  <link rel="stylesheet" href="vfx-studio.css?v=20261204f" />
+</head>
+<body class="studio-theme">
+  <!-- 20인 캐릭터 빠른 전환 스트립 -->
+  <nav class="char-strip-wrap" aria-label="20인 캐릭터 VFX 스튜디오 바로가기">
+    <div id="char-strip" class="char-strip"></div>
+  </nav>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <img id="hdr-avatar" class="header-avatar" src="img/full/ria.webp" alt="캐릭터" />
+        <div>
+          <div class="badge-row">
+            <span id="hdr-no-name" class="badge-gold">#04 리아</span>
+            <span id="hdr-job-attr" class="badge-blue">연옥(딜탱) · 동화</span>
+            <span class="badge-soft">👑 PRO 엔진 v2 · 전 스킬 4버전</span>
+          </div>
+          <h1 id="hdr-title">전용 도트 스킬 이펙트 스튜디오</h1>
+          <p id="hdr-concept" class="header-concept"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="btn-prev-char" class="btn-nav" href="#">◀ 이전</a>
+        <a id="btn-next-char" class="btn-nav" href="#">다음 ▶</a>
+        <a class="btn-back" href="./">📖 20인 설명집</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 실시간 도트 스킬 이펙트 무대 -->
+    <section class="panel stage-panel">
+      <div class="panel-head">
+        <div>
+          <h2>✨ 실시간 도트 스킬 이펙트 시각화 무대 (PRO 엔진 v2 · 300×400 HD)</h2>
+          <p id="ver-desc" class="panel-sub"></p>
+        </div>
+        <div class="mode-pills">
+          <button id="mode-battle" class="pill active" type="button">⚔ 전장 합성 보기</button>
+          <button id="mode-solo" class="pill" type="button">🌑 도트 단독 보기</button>
+        </div>
+      </div>
+
+      <!-- 4버전 선택 바 (동적 렌더링) -->
+      <div id="version-bar" class="version-bar roa-ver-bar" role="tablist" aria-label="4버전 선택"></div>
+
+      <!-- 4종 현재 스킬 시전 버튼 바 -->
+      <div id="skill-bar" class="skill-bar">
+        <button class="sk-btn" data-skill="basic" type="button"><span class="sk-tag basic">기본공격</span><b>기본공격</b><small></small></button>
+        <button class="sk-btn" data-skill="skill1" type="button"><span class="sk-tag s1">스킬 1</span><b>스킬 1</b><small></small></button>
+        <button class="sk-btn" data-skill="skill2" type="button"><span class="sk-tag s2">스킬 2</span><b>스킬 2</b><small></small></button>
+        <button class="sk-btn active" data-skill="ult" type="button"><span class="sk-tag ult">궁극기</span><b>궁극기</b><small></small></button>
+      </div>
+
+      <!-- 6vs6 전장 무대 -->
+      <div id="stage-frame" class="stage-frame battle-mode">
+        <div class="battle-bg" id="battle-bg">
+          <div class="side-label enemy-label">ENEMY FORMATION (앞줄 3 · 뒷줄 3)</div>
+          <div class="row enemy-back" id="enemy-back">
+            <div class="unit-slot enemy" data-slot="eb0"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb1"><span class="u-role">적 보스</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="eb2"><span class="u-role">적 후열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row enemy-front" id="enemy-front">
+            <div class="unit-slot enemy" data-slot="ef0"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef1"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+            <div class="unit-slot enemy" data-slot="ef2"><span class="u-role">적 전열</span><div class="u-hp"><i style="width:100%"></i></div><div class="u-tags"></div></div>
+          </div>
+
+          <div class="stage-divider"><span>VS</span></div>
+
+          <div class="row ally-front" id="ally-front">
+            <div class="unit-slot ally" data-slot="af0"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:48%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally sera-card hero-card" data-slot="hero">
+              <img id="hero-card-img" src="img/ria.webp" alt="캐릭터" />
+              <span id="hero-card-name" class="sera-name">리아</span>
+              <div class="u-hp"><i id="hero-hp-bar" style="width:74%"></i><em class="u-sh" style="width:0%"></em></div>
+              <div class="u-tags"></div>
+            </div>
+            <div class="unit-slot ally" data-slot="af2"><span class="u-role">아군 전열</span><div class="u-hp"><i style="width:62%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+          </div>
+          <div class="row ally-back" id="ally-back">
+            <div class="unit-slot ally" data-slot="ab0"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:72%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab1"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:84%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+            <div class="unit-slot ally" data-slot="ab2"><span class="u-role">아군 후열</span><div class="u-hp"><i style="width:35%"></i><em class="u-sh" style="width:0%"></em></div><div class="u-tags"></div></div>
+          </div>
+          <div id="ally-label" class="side-label ally-label">ALLY FORMATION</div>
+        </div>
+
+        <canvas id="vfx-canvas" width="300" height="400"></canvas>
+
+        <!-- 캐릭터 맞춤 궁극기 시네마틱 컷인 -->
+        <div id="ult-cutin" class="ult-cutin dyn-cutin hidden" aria-hidden="true">
+          <div class="ci-bg"></div>
+          <div class="ci-rays"></div>
+          <div class="ci-band">
+            <div class="ci-halo-ring"></div>
+            <img id="ci-art" class="ci-art" src="img/full/ria.webp" alt="궁극기 컷인" />
+            <div class="ci-sheen"></div>
+          </div>
+          <div class="ci-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ci-text">
+            <span id="ci-sub" class="ci-sub">ULTIMATE</span>
+            <strong id="ci-title" class="ci-title">궁극기</strong>
+            <em id="ci-quote" class="ci-quote">""</em>
+          </div>
+          <div class="ci-flash"></div>
+        </div>
+
+        <div id="grid-overlay" class="grid-overlay hidden"></div>
+        <div id="stage-banner" class="stage-banner hidden"></div>
+        <div id="float-layer" class="float-layer"></div>
+      </div>
+
+      <!-- 제어 바 -->
+      <div class="control-bar">
+        <div class="ctrl-left">
+          <button id="btn-play" class="btn-gold" type="button">▶ 다시 시전</button>
+          <button id="btn-compare-ver" class="btn-ghost btn-new4" type="button">✨ 이 스킬 v1→v4 연속 비교</button>
+          <button id="btn-showcase" class="btn-ghost" type="button">🎬 이 버전 4종 스킬 시연</button>
+          <button id="btn-loop" class="btn-ghost" type="button">🔁 반복: OFF</button>
+        </div>
+        <div class="ctrl-right">
+          <div class="speed-group" role="group" aria-label="재생 속도">
+            <button class="sp-btn" data-sp="0.5" type="button">0.5×</button>
+            <button class="sp-btn active" data-sp="1" type="button">1×</button>
+            <button class="sp-btn" data-sp="1.5" type="button">1.5×</button>
+          </div>
+          <button id="btn-cutin" class="btn-ghost active" type="button">🌟 궁 컷인: ON</button>
+          <button id="btn-grid" class="btn-ghost" type="button">▦ 픽셀 격자</button>
+        </div>
+      </div>
+
+      <!-- 스프라이트 시트 프레임 뷰어 -->
+      <div class="sheet-box">
+        <div class="sheet-head">
+          <div>
+            <strong id="sheet-title">스프라이트 시트 프레임 분해</strong>
+            <span id="sheet-meta" class="sheet-meta"></span>
+          </div>
+          <button id="btn-dl-sheet" class="btn-outline-sm" type="button">⬇ 스프라이트 시트 PNG 저장</button>
+        </div>
+        <div id="sheet-strip" class="sheet-strip"></div>
+        <div id="frame-caption" class="frame-caption"></div>
+      </div>
+    </section>
+
+    <!-- 2. 선택 버전 자유 팔레트 (고정 부정 프롬프트 없음) -->
+    <section class="panel spec-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎨 선택된 버전의 자유 팔레트 (클릭 시 HEX 복사)</h2>
+          <p class="panel-sub">모든 캐릭터·버전이 PRO 엔진 v2(300×400 HD 픽셀화 가산 블룸 · 노이즈 침식)로 제작되었습니다.</p>
+        </div>
+      </div>
+      <div id="palette-grid" class="palette-grid"></div>
+      <div class="free-prompt-banner">
+        <span>🔓 <b>고정 부정 프롬프트 없음 · 현재 공식 스킬 4종 × 중복 ZERO 독창 4버전</b></span>
+        <p>각 버전마다 완전히 다른 구도와 소품으로 설계되어 있어 원하는 연출 방향을 자유롭게 비교·복사할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. 스킬별 자유 프롬프트 카드 4종 -->
+    <section class="panel prompts-panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="prompt-sec-title">📜 스킬별 전용 도트 이펙트 프롬프트 (4종)</h2>
+          <p class="panel-sub">상단에서 v1~v4 버전을 바꾸면 4종 스킬의 영문/한글 프롬프트와 프레임 구성이 함께 전환됩니다.</p>
+        </div>
+      </div>
+      <div id="prompt-cards" class="prompt-cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    《잉크 택틱스: 소녀의 탑》 20인 전 캐릭터 도트 VFX 스튜디오 (PRO 엔진 v2) · <a href="./">20인 캐릭터 설명집</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js?v=20261204f"></script>
+  <script src="engines/vfx-engine-v2.js?v=20261204f"></script>
+  <script src="engines/vfx-motifs-v2.js?v=20261204f"></script>
+  <script src="engines/pack-04-07.js?v=20261204f"></script>
+  <script src="engines/pack-08-11.js?v=20261204f"></script>
+  <script src="engines/pack-12-15.js?v=20261204f"></script>
+  <script src="engines/pack-16-20.js?v=20261204f"></script>
+  <script src="vfx-studio.js?v=20261204f"></script>
+</body>
+</html>

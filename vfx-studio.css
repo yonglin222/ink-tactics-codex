@@ -1,0 +1,119 @@
+/* 20인 통합 도트 VFX 스튜디오 전용 동적 테마 스타일 */
+body.studio-theme {
+  --acc-1: #4cc9f0;
+  --acc-2: #f58ad9;
+  --acc-bg: #102438;
+  --gold: var(--acc-1);
+  --border: color-mix(in srgb, var(--acc-1) 30%, transparent);
+  --border-hi: color-mix(in srgb, var(--acc-1) 62%, transparent);
+  background: radial-gradient(circle at 22% 0%, var(--acc-bg) 0%, #090b14 58%);
+}
+
+/* 최상단 20인 빠른 전환 스트립 */
+.char-strip-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(9, 12, 22, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+.char-strip {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 7px 12px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cs-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 3px 9px 3px 4px;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.cs-pill img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+.cs-pill:hover {
+  border-color: var(--acc-1);
+  color: #fff;
+}
+.cs-pill.active {
+  background: linear-gradient(90deg, var(--acc-1), var(--acc-2));
+  color: #090c16;
+  border-color: transparent;
+  font-weight: 800;
+}
+
+.hero-card {
+  border-color: var(--acc-1) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--acc-1) 50%, transparent) !important;
+}
+
+.ver-badge.dv1 { background: linear-gradient(90deg, var(--acc-1), #fffdf5); color: #090c16; }
+.ver-badge.dv2 { background: linear-gradient(90deg, var(--acc-2), var(--acc-1)); color: #090c16; }
+.ver-badge.dv3 { background: linear-gradient(90deg, #ffe680, var(--acc-1)); color: #0b0e18; }
+.ver-badge.dv4 { background: linear-gradient(90deg, #fffdf5, var(--acc-2)); color: #0d0914; }
+
+.u-tag.heal { background: #5ee6a8; color: #061c12; }
+.u-tag.cc { background: #c084fc; color: #120624; }
+.u-tag.summon { background: #67e8f9; color: #061820; }
+.u-tag.mark { background: #fde047; color: #181304; }
+
+.dmg-pop.heal { color: #7cf7b8; font-size: 12px; }
+.dmg-pop.cc { color: #d8b4fe; font-size: 12px; }
+
+/* 캐릭터 맞춤 동적 시네마틱 컷인 */
+.dyn-cutin .ci-bg {
+  background: radial-gradient(circle at 52% 40%, color-mix(in srgb, var(--acc-1) 48%, transparent) 0%, rgba(8, 10, 20, 0.96) 72%);
+}
+.dyn-cutin .ci-rays {
+  background: repeating-conic-gradient(
+    from 0deg at 52% 44%,
+    color-mix(in srgb, var(--acc-1) 20%, transparent) 0deg 6deg,
+    transparent 6deg 18deg,
+    color-mix(in srgb, var(--acc-2) 16%, transparent) 18deg 24deg,
+    transparent 24deg 36deg
+  );
+}
+.dyn-cutin .ci-band {
+  border-top-color: #fffdf5;
+  border-bottom-color: var(--acc-1);
+  background: linear-gradient(125deg, #0c1020 0%, color-mix(in srgb, var(--acc-1) 45%, #0c1020) 48%, color-mix(in srgb, var(--acc-2) 32%, #0c1020) 100%);
+  box-shadow:
+    0 0 30px color-mix(in srgb, var(--acc-1) 65%, transparent),
+    0 0 60px color-mix(in srgb, var(--acc-2) 38%, transparent),
+    inset 0 0 40px rgba(8, 10, 20, 0.86);
+}
+.dyn-cutin .ci-halo-ring {
+  border-color: color-mix(in srgb, var(--acc-1) 75%, white);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--acc-1) 65%, transparent);
+}
+.dyn-cutin .ci-art {
+  object-position: center 14%;
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--acc-1) 75%, transparent)) contrast(1.05) saturate(1.08);
+}
+.dyn-cutin .ci-sub { color: var(--acc-1); }
+.dyn-cutin .ci-title {
+  background: linear-gradient(180deg, #fffdf5 12%, var(--acc-1) 62%, var(--acc-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dyn-cutin .ci-flash {
+  background: radial-gradient(circle at 50% 45%, #fffdf5 0%, var(--acc-1) 48%, var(--acc-2) 100%);
+}
